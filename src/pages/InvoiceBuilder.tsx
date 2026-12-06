@@ -97,7 +97,7 @@ function ColorField({ label, hint, value, onChange, disabled = false }: ColorFie
     <div>
       <span className="label">{label}</span>
       <div
-        className={`focus-within:ring-blue-500/20 flex items-center gap-2.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 transition-colors duration-200 focus-within:border-blue-500 focus-within:ring-2 ${
+        className={`focus-within:ring-blue-500/20 flex items-center gap-2.5 rounded-xl border border-slate-200/70 bg-slate-50 px-2.5 py-1.5 shadow-clay-inset focus-within:bg-white transition-colors duration-200 focus-within:border-blue-500 focus-within:ring-2 ${
           disabled ? "opacity-50" : ""
         }`}
       >
@@ -153,7 +153,7 @@ function BorderRow({ label, border, onChange }: BorderRowProps) {
   };
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+    <div className="rounded-2xl bg-slate-50 p-3 shadow-clay-inset">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <div className="flex min-w-0 items-center gap-3 sm:w-[220px]">
           <button
@@ -206,7 +206,7 @@ function BorderRow({ label, border, onChange }: BorderRowProps) {
             disabled={!border.visible}
             onChange={(e) => onChange({ thickness: Number(e.target.value) as TemplateBorder["thickness"] })}
             aria-label={`${label} thickness`}
-            className={`min-w-[120px] rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs font-semibold text-slate-700 transition-colors duration-200 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 ${
+            className={`min-w-[120px] rounded-xl border border-slate-200/70 bg-white px-2.5 py-2 shadow-clay-btn text-xs font-semibold text-slate-700 transition-colors duration-200 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 ${
               border.visible ? "" : "cursor-not-allowed opacity-40"
             }`}
           >
@@ -720,10 +720,10 @@ export default function InvoiceBuilder() {
         aria-label="Invoice form"
       >
         <fieldset disabled={isPaidInvoiceLocked} className="contents">
-          <section className="rounded-2xl border border-blue-100 bg-blue-50/60 p-5 shadow-sm mb-5">
+          <section className="rounded-3xl bg-blue-50 p-6 shadow-clay-card mb-6">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex min-w-0 items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-clay-primary">
                 <Sparkles className="h-5 w-5" />
               </span>
               <div>
@@ -743,7 +743,7 @@ export default function InvoiceBuilder() {
         {formError && (
           <div
             role="alert"
-            className="animate-fade-in flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700"
+            className="animate-fade-in flex items-start gap-2 rounded-2xl bg-rose-50 px-4 py-3 shadow-clay-chip text-sm font-medium text-rose-700"
           >
             <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" />
             {formError}
@@ -751,14 +751,14 @@ export default function InvoiceBuilder() {
         )}
 
         {isPaidInvoiceLocked && (
-          <div className="mb-5 flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700">
+          <div className="mb-5 flex items-start gap-2 rounded-2xl bg-emerald-50 px-4 py-3 shadow-clay-chip text-sm font-medium text-emerald-700">
             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
             Payment verified — invoice ini sudah dibayar dan form telah terkunci untuk mencegah perubahan lebih lanjut.
           </div>
         )}
 
         {/* Details */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm mb-5">
+        <section className="rounded-3xl bg-white p-6 shadow-clay-card mb-6">
           <h2 className="mb-4 text-xs font-bold uppercase tracking-widest text-slate-400">
             Invoice Details
           </h2>
@@ -818,7 +818,7 @@ export default function InvoiceBuilder() {
                       due.setDate(due.getDate() + days);
                       setDueDate(toISODate(due));
                     }}
-                    className="cursor-pointer rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-600 transition-all duration-200 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.97]"
+                    className="cursor-pointer rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-600 shadow-clay-btn transition-all duration-200 hover:bg-blue-50 hover:text-blue-600 active:shadow-clay-pressed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.97]"
                   >
                     +{days} Days
                   </button>
@@ -880,7 +880,7 @@ export default function InvoiceBuilder() {
         </section>
 
         {/* Line items */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm mb-5">
+        <section className="rounded-3xl bg-white p-6 shadow-clay-card mb-6">
           <h2 className="mb-4 text-xs font-bold uppercase tracking-widest text-slate-400">
             Line Items
           </h2>
@@ -896,7 +896,7 @@ export default function InvoiceBuilder() {
             {items.map((item) => (
               <div
                 key={item.id}
-                className="animate-slide-up rounded-xl border border-slate-200 p-3 sm:grid sm:grid-cols-[minmax(0,1fr)_76px_minmax(96px,1fr)_minmax(100px,1fr)_32px] sm:items-center sm:gap-2 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0"
+                className="animate-slide-up rounded-2xl bg-slate-50 p-3 shadow-clay-inset sm:grid sm:grid-cols-[minmax(0,1fr)_76px_minmax(96px,1fr)_minmax(100px,1fr)_32px] sm:items-center sm:gap-2 sm:rounded-none sm:bg-transparent sm:shadow-none sm:p-0"
               >
                 {/* Mobile / narrow: stacked card */}
                 <div className="space-y-2.5 sm:hidden">
@@ -1018,7 +1018,7 @@ export default function InvoiceBuilder() {
         </section>
 
         {/* Financials */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm mb-5">
+        <section className="rounded-3xl bg-white p-6 shadow-clay-card mb-6">
           <h2 className="mb-4 text-xs font-bold uppercase tracking-widest text-slate-400">
             Tax &amp; Totals
           </h2>
@@ -1078,7 +1078,7 @@ export default function InvoiceBuilder() {
         </section>
 
         {/* Payment + notes */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm mb-5">
+        <section className="rounded-3xl bg-white p-6 shadow-clay-card mb-6">
           <h2 className="mb-4 text-xs font-bold uppercase tracking-widest text-slate-400">
             Payment &amp; Notes
           </h2>
@@ -1088,7 +1088,7 @@ export default function InvoiceBuilder() {
                 Bank Account
               </label>
               {data.bankAccounts.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 text-sm text-slate-500">
+                <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-4 text-sm text-slate-500">
                   No bank accounts yet —{" "}
                   <Link
                     to="/settings"
@@ -1130,7 +1130,7 @@ export default function InvoiceBuilder() {
         </section>
 
         {/* Template customization — collapsible so the core form stays compact */}
-        <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm mb-5">
+        <section className="overflow-hidden rounded-3xl bg-white shadow-clay-card mb-6">
           <button
             type="button"
             onClick={() => setTemplateOpen((o) => !o)}
@@ -1138,7 +1138,7 @@ export default function InvoiceBuilder() {
             aria-controls="ib-template-panel"
             className="flex w-full cursor-pointer items-center gap-3 p-5 text-left transition-colors duration-200 hover:bg-slate-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-600"
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 shadow-clay-chip">
               <Palette className="h-4 w-4" aria-hidden />
             </span>
             <span className="min-w-0 flex-1">
@@ -1186,7 +1186,7 @@ export default function InvoiceBuilder() {
                     />
                   </div>
 
-                  <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+                  <div className="mt-4 rounded-2xl bg-slate-50 p-3 shadow-clay-inset">
                     <label className="flex cursor-pointer items-center gap-3">
                       <input
                         type="checkbox"
@@ -1271,7 +1271,7 @@ export default function InvoiceBuilder() {
                       />
                     </div>
 
-                    <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+                    <div className="rounded-2xl bg-slate-50 p-3 shadow-clay-inset">
                       <label className="flex cursor-pointer items-center gap-3">
                         <input
                           type="checkbox"
@@ -1304,7 +1304,7 @@ export default function InvoiceBuilder() {
         {shareInfo && (
           <div
             ref={shareRef}
-            className="animate-fade-in rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 shadow-sm"
+            className="animate-fade-in rounded-3xl bg-emerald-50 p-6 shadow-clay-card"
           >
             <div className="flex items-center gap-2">
               <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" aria-hidden />
@@ -1319,7 +1319,7 @@ export default function InvoiceBuilder() {
             </p>
 
             <div className="mt-3 flex flex-col gap-2 sm:flex-row">
-              <div className="flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-600">
+              <div className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-slate-200/70 bg-white px-3 py-2.5 shadow-clay-inset text-sm text-slate-600">
                 <Link2 className="h-4 w-4 shrink-0 text-slate-400" aria-hidden />
                 <span className="min-w-0 flex-1 truncate" title={shareInfo.link}>
                   {shareInfo.link}
@@ -1344,9 +1344,9 @@ export default function InvoiceBuilder() {
                 target="_blank"
                 rel="noreferrer"
                 aria-disabled={!canShareWhatsApp}
-                className={`inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 active:scale-[0.97] ${
+                className={`inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 active:translate-y-px active:shadow-clay-pressed ${
                   canShareWhatsApp
-                    ? "bg-emerald-600 text-white shadow-sm shadow-emerald-600/20 hover:bg-emerald-700 hover:shadow-md"
+                    ? "bg-emerald-600 text-white shadow-clay-accent hover:-translate-y-0.5 hover:bg-emerald-700"
                     : "pointer-events-none bg-slate-200 text-slate-400"
                 }`}
               >
@@ -1364,7 +1364,7 @@ export default function InvoiceBuilder() {
           </div>
         )}
 
-        <div className="sticky bottom-0 z-20 flex flex-col-reverse gap-3 rounded-xl border border-slate-200 bg-white/95 p-3 shadow-lg backdrop-blur sm:flex-row sm:justify-end">
+        <div className="sticky bottom-3 z-20 flex flex-col-reverse gap-3 rounded-2xl bg-white/95 p-3 shadow-clay-card-lg backdrop-blur sm:flex-row sm:justify-end">
           {!isPaidInvoiceLocked && (
             <Button variant="secondary" type="button" onClick={() => void handleSave()} disabled={saving}>
               <Save className="h-4 w-4" />
@@ -1422,7 +1422,7 @@ export default function InvoiceBuilder() {
           </p>
           <p className="ml-auto text-[11px] font-medium text-slate-400">A4 · prints via browser</p>
         </div>
-        <div className="builder-preview relative overflow-hidden rounded-2xl bg-slate-100 p-3 ring-1 ring-slate-200 sm:p-5">
+        <div className="builder-preview relative overflow-hidden rounded-3xl bg-slate-100 p-3 shadow-clay-inset sm:p-5">
           <div className="preview-scanlines pointer-events-none absolute inset-0" aria-hidden />
           <div className="relative z-10">
             <InvoicePreview

@@ -42,7 +42,7 @@ export default function Layout() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-slate-100">
       <Sidebar
         open={mobileOpen}
         collapsed={sidebarCollapsed}
@@ -64,13 +64,13 @@ export default function Layout() {
           sidebarCollapsed ? "lg:pl-20" : "lg:pl-72"
         }`}
       >
-        <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-slate-50/90 backdrop-blur print:hidden">
+        <header className="sticky top-0 z-30 border-b border-slate-200/60 bg-slate-100/85 backdrop-blur print:hidden">
           <div className="flex h-16 items-center gap-3 px-4 sm:px-6 lg:px-8">
             <button
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
               aria-expanded={mobileOpen}
-              className="rounded-lg border border-slate-200 bg-white p-2 text-slate-600 shadow-sm transition-all duration-200 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.97] lg:hidden"
+              className="rounded-xl bg-white p-2 text-slate-600 shadow-clay-btn transition-all duration-200 hover:text-slate-900 active:shadow-clay-pressed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.97] lg:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>

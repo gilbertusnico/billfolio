@@ -41,10 +41,10 @@ function NavLinks({ items, onClose, collapsed }: { items: NavItem[]; onClose: ()
           end={end}
           onClick={onClose}
           className={({ isActive }) =>
-            `group relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-all duration-300 ease-in-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
+            `group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-all duration-300 ease-in-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
               collapsed ? "lg:justify-center lg:px-2" : ""} ${
               isActive
-                ? "bg-blue-600/15 font-semibold text-blue-300"
+                ? "bg-blue-600 font-semibold text-white shadow-clay-primary"
                 : "font-medium text-slate-400 hover:translate-x-1 hover:bg-white/5 hover:text-slate-100"
             }`
           }
@@ -53,7 +53,7 @@ function NavLinks({ items, onClose, collapsed }: { items: NavItem[]; onClose: ()
             <>
               <span
                 className={`absolute left-0 top-1/2 h-6 w-1 -translate-y-1/2 rounded-r-full transition-all duration-300 ${
-                  isActive ? "bg-blue-500" : "bg-transparent"
+                  "bg-transparent"
                 }`}
               />
               <Icon className="h-5 w-5 shrink-0" strokeWidth={isActive ? 2.25 : 2} />
@@ -135,7 +135,7 @@ export default function Sidebar({ open, collapsed, onClose, onToggle }: SidebarP
     >
       <div className={`flex h-16 shrink-0 items-center gap-3 border-b border-white/10 ${collapsed ? "lg:justify-center lg:px-3" : "px-5"}`}>
         <div
-          className={`flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 shadow-lg shadow-blue-600/40 ${
+          className={`flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 shadow-clay-primary ${
             collapsed ? "lg:hidden" : ""
           }`}
         >

@@ -121,7 +121,7 @@ export default function Dashboard() {
         {cards.map(({ label, value, hint, icon: Icon, accent, chip, action }) => (
           <article
             key={label}
-            className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 ease-in-out hover:-translate-y-0.5 hover:shadow-lg"
+            className="group relative overflow-hidden rounded-3xl bg-white p-5 shadow-clay-card transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-clay-card-lg"
           >
             <span
               className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent ${accent} to-transparent`}
@@ -138,7 +138,7 @@ export default function Dashboard() {
                 {action && (
                   <Link
                     to={action.to}
-                    className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-violet-100 px-2.5 py-1 text-[11px] font-bold text-violet-700 transition-colors duration-200 hover:bg-violet-200 hover:text-violet-800"
+                    className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-violet-100 px-2.5 py-1 shadow-clay-chip text-[11px] font-bold text-violet-700 transition-colors duration-200 hover:bg-violet-200 hover:text-violet-800"
                   >
                     {action.label}
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -146,7 +146,7 @@ export default function Dashboard() {
                 )}
               </div>
               <div
-                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110 ${chip}`}
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl shadow-clay-chip transition-transform duration-300 group-hover:scale-110 ${chip}`}
               >
                 <Icon className="h-5 w-5" />
               </div>
@@ -157,7 +157,7 @@ export default function Dashboard() {
 
       <section
         aria-label="Recent invoices"
-        className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow duration-300 hover:shadow-lg"
+        className="overflow-hidden rounded-3xl bg-white shadow-clay-card"
       >
         <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
           <h2 className="text-base font-bold tracking-tight text-slate-900">
@@ -222,7 +222,7 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={clearFilters}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-slate-500 transition-colors duration-200 hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.97]"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold text-slate-500 transition-colors duration-200 hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.97]"
             >
               <X className="h-4 w-4" />
               Clear
@@ -241,7 +241,7 @@ export default function Dashboard() {
 
         {recent.length === 0 && filtersActive ? (
           <div className="flex flex-col items-center gap-3 px-6 py-14 text-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 shadow-clay-inset">
               <CalendarDays className="h-6 w-6 text-slate-400" />
             </div>
             <p className="text-sm font-bold text-slate-900">No invoices match your filters</p>
@@ -259,7 +259,7 @@ export default function Dashboard() {
           </div>
         ) : recent.length === 0 ? (
           <div className="flex flex-col items-center gap-3 px-6 py-14 text-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 shadow-clay-inset">
               <Receipt className="h-6 w-6 text-slate-400" />
             </div>
             <p className="text-sm font-bold text-slate-900">No invoices yet</p>

@@ -11,12 +11,50 @@
   --color-on-primary: oklch(1 0 0);
   --color-secondary: oklch(0.446 0.043 257.281);    /* slate-600 */
   --color-accent: oklch(0.596 0.1274 163.23);       /* emerald-600 */
-  --color-background: oklch(0.9842 0.0034 247.86);  /* slate-50 */
+  --color-background: oklch(0.968 0.007 247.896);   /* slate-100 (soft clay canvas) */
   --color-foreground: oklch(0.208 0.042 265.755);   /* slate-900 */
   --color-muted: oklch(0.968 0.002 247.839);        /* slate-100 */
   --color-border: oklch(0.929 0.013 255.508);       /* slate-200 */
   --color-destructive: oklch(0.5771 0.2152 27.33);  /* red-600 */
   --color-ring: oklch(0.546 0.245 262.881);
+
+  /* ---- Soft claymorphism ----
+     Every shadow is derived from the existing palette only:
+     slate-900 (#0f172a) for depth, slate-200/300 for inner shade, white for highlight,
+     blue-600/700 (#2563eb/#1d4ed8) for the primary surface. No new hues. */
+  --shadow-clay-card:
+    10px 10px 24px -8px rgb(15 23 42 / 0.12),
+    -8px -8px 20px -8px rgb(255 255 255 / 0.95),
+    inset -4px -4px 10px rgb(226 232 240 / 0.55),
+    inset 4px 4px 10px rgb(255 255 255 / 0.9);
+  --shadow-clay-card-lg:
+    16px 16px 32px -10px rgb(15 23 42 / 0.16),
+    -10px -10px 24px -8px rgb(255 255 255 / 1),
+    inset -4px -4px 10px rgb(226 232 240 / 0.55),
+    inset 4px 4px 10px rgb(255 255 255 / 0.9);
+  --shadow-clay-btn:
+    5px 5px 12px -4px rgb(15 23 42 / 0.14),
+    -4px -4px 10px -4px rgb(255 255 255 / 1),
+    inset -2px -2px 5px rgb(203 213 225 / 0.45),
+    inset 2px 2px 5px rgb(255 255 255 / 0.95);
+  --shadow-clay-primary:
+    5px 7px 16px -5px rgb(37 99 235 / 0.5),
+    inset -3px -3px 6px rgb(29 78 216 / 0.85),
+    inset 3px 3px 6px rgb(255 255 255 / 0.28);
+  --shadow-clay-accent:
+    5px 7px 16px -5px rgb(5 150 105 / 0.45),
+    inset -3px -3px 6px rgb(4 120 87 / 0.85),
+    inset 3px 3px 6px rgb(255 255 255 / 0.28);
+  --shadow-clay-pressed:
+    inset 3px 3px 7px rgb(15 23 42 / 0.16),
+    inset -2px -2px 5px rgb(255 255 255 / 0.35);
+  --shadow-clay-inset:
+    inset 3px 3px 6px rgb(15 23 42 / 0.07),
+    inset -3px -3px 6px rgb(255 255 255 / 0.9);
+  --shadow-clay-chip:
+    3px 3px 8px -3px rgb(15 23 42 / 0.12),
+    inset -2px -2px 4px rgb(15 23 42 / 0.06),
+    inset 2px 2px 4px rgb(255 255 255 / 0.85);
 
   --animate-fade-in: fade-in 0.4s ease-out both;
   --animate-slide-up: slide-up 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -53,7 +91,9 @@
 
 @layer components {
   .input {
-    @apply w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 transition-colors duration-200 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20;
+    /* Soft clay "pressed-in" field. Keeps a faint slate-200 edge so the field boundary
+       never relies on shadow alone (contrast / a11y). */
+    @apply w-full rounded-xl border border-slate-200/70 bg-slate-50 px-3 py-2 text-sm text-slate-900 shadow-clay-inset transition-[background-color,border-color,box-shadow] duration-200 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20;
   }
   .label {
     @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500;
