@@ -247,7 +247,7 @@ export default function PublicInvoice() {
   if (error || !invoice || !profile || !template) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-slate-100 px-6 text-center">
-        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-slate-200">
+        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-slate-200 shadow-clay-inset">
           <FileQuestion className="h-7 w-7 text-slate-500" aria-hidden />
         </span>
         <div>
@@ -260,7 +260,7 @@ export default function PublicInvoice() {
         <button
           type="button"
           onClick={() => window.history.back()}
-          className="cursor-pointer rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-300 ease-out hover:bg-blue-700 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          className="cursor-pointer rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-clay-primary transition-all duration-300 ease-out hover:bg-blue-700 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
         >
           Go back
         </button>
@@ -274,9 +274,9 @@ export default function PublicInvoice() {
   return (
     <div className="min-h-screen bg-slate-100 print:bg-white">
       {/* Slim public bar — hidden automatically when printing (print CSS hides header/button) */}
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/90 backdrop-blur">
+      <header className="sticky top-0 z-20 border-b border-slate-200/60 bg-slate-100/85 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-3xl items-center gap-2 px-4 sm:px-6">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-600 text-sm font-extrabold text-white">
+          <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-blue-600 text-sm font-extrabold text-white shadow-clay-primary">
             B
           </span>
           <span className="text-sm font-bold tracking-tight text-slate-900">BillFolio</span>
@@ -312,21 +312,21 @@ export default function PublicInvoice() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 shadow-sm transition-all duration-300 ease-out hover:border-slate-300 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.97]"
+            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-slate-700 shadow-clay-btn transition-all duration-300 ease-out hover:-translate-y-0.5 active:shadow-clay-pressed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.97]"
           >
             <Printer className="h-4 w-4" />
             Print Invoice
           </button>
 
           {isPaid ? (
-            <span className="inline-flex cursor-default items-center justify-center gap-2 rounded-xl bg-emerald-100 px-5 py-3 text-sm font-bold text-emerald-700 ring-1 ring-emerald-200">
+            <span className="inline-flex cursor-default items-center justify-center gap-2 rounded-xl bg-emerald-100 px-5 py-3 text-sm font-bold text-emerald-700 shadow-clay-chip">
               <CheckCircle2 className="h-4 w-4" />
               PAID
             </span>
           ) : displayStatus === "PAYMENT_REPORTED" ? (
             <span
               role="status"
-              className="inline-flex cursor-default items-center justify-center gap-2 rounded-xl bg-violet-100 px-5 py-3 text-sm font-semibold text-violet-800 ring-1 ring-violet-200"
+              className="inline-flex cursor-default items-center justify-center gap-2 rounded-xl bg-violet-100 px-5 py-3 text-sm font-semibold text-violet-800 shadow-clay-chip"
             >
               <Clock3 className="h-4 w-4" aria-hidden />
               Awaiting admin verification
@@ -337,14 +337,14 @@ export default function PublicInvoice() {
                 type="button"
                 onClick={() => setConfirmPaidOpen(true)}
                 disabled={reportingPayment}
-                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-emerald-600/20 transition-all duration-300 ease-out hover:bg-emerald-700 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60"
+                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white shadow-clay-accent transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60"
               >
                 {reportingPayment ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden /> : <CheckCircle2 className="h-4 w-4" />}
                 {reportingPayment ? "Recording report…" : "Report a bank transfer"}
               </button>
             </>
           ) : (
-            <span className="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-100 px-5 py-3 text-sm font-medium text-slate-500">
+            <span className="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-100 px-5 py-3 text-sm font-medium text-slate-500 shadow-clay-inset">
               <TriangleAlert className="h-4 w-4" aria-hidden />
               This invoice is a draft and hasn&apos;t been sent yet.
             </span>

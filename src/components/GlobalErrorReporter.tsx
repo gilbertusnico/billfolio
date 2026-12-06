@@ -63,7 +63,7 @@ export default function GlobalErrorReporter() {
         <div
           key={err.id}
           role="alert"
-          className="animate-toast-in pointer-events-auto w-full max-w-xl rounded-xl border border-rose-200 bg-white p-3 shadow-xl shadow-rose-900/10"
+          className="animate-toast-in pointer-events-auto w-full max-w-xl rounded-2xl border border-rose-100 bg-white p-3 shadow-clay-modal"
           style={{ opacity: 1 - index * 0.18 }}
         >
           <div className="flex items-start gap-3">

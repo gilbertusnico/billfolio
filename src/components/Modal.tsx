@@ -99,7 +99,7 @@ export default function Modal({
         aria-modal="true"
         aria-labelledby="modal-title"
         tabIndex={-1}
-        className={`animate-scale-in relative max-h-[calc(100dvh-2rem)] w-full overflow-y-auto ${maxWidth} rounded-2xl bg-white p-5 shadow-2xl ring-1 ring-slate-200 sm:p-6`}
+        className={`animate-scale-in relative max-h-[calc(100dvh-2rem)] w-full overflow-y-auto ${maxWidth} rounded-3xl bg-white p-5 shadow-clay-modal sm:p-6`}
       >
         <h2 id="modal-title" className="text-lg font-bold tracking-tight text-slate-900">
           {title}

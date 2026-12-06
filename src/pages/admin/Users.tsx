@@ -25,7 +25,7 @@ import {
 import type { UserProfile, UserRole } from "../../types";
 
 const FIELD_CLASS =
-  "w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors duration-200 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20";
+  "w-full rounded-xl border border-slate-200/70 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 shadow-clay-inset placeholder:text-slate-400 transition-[background-color,border-color,box-shadow] duration-200 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20";
 const PAGE_SIZE = 10;
 
 const ROLE_STYLES: Record<UserRole, string> = {
@@ -35,7 +35,7 @@ const ROLE_STYLES: Record<UserRole, string> = {
 
 function RoleBadge({ role }: { role: UserRole }) {
   return (
-    <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ${ROLE_STYLES[role]}`}>
+    <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold shadow-clay-chip ${ROLE_STYLES[role]}`}>
       {role === "super_admin" ? "Super Admin" : "User"}
     </span>
   );
@@ -211,7 +211,7 @@ export default function AdminUsersPage() {
         </Button>
       </div>
 
-      <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <section className="overflow-hidden rounded-3xl bg-white shadow-clay-card">
         {loading ? (
           <div className="space-y-3 p-6">
             {[...Array(4)].map((_, i) => (
@@ -220,7 +220,7 @@ export default function AdminUsersPage() {
           </div>
         ) : users.length === 0 ? (
           <div className="flex flex-col items-center gap-2 px-6 py-14 text-center">
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 shadow-clay-inset">
               <UserRound className="h-6 w-6 text-slate-400" />
             </span>
             <p className="font-bold text-slate-700">No users yet</p>
@@ -319,7 +319,7 @@ export default function AdminUsersPage() {
                         type="button"
                         onClick={() => setPage((p) => Math.max(1, p - 1))}
                         disabled={safePage === 1}
-                        className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 font-medium text-slate-600 transition-colors duration-150 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                        className="rounded-xl bg-white px-2.5 py-1.5 font-medium text-slate-600 shadow-clay-btn transition-all duration-150 hover:text-slate-900 active:shadow-clay-pressed disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         Prev
                       </button>
@@ -341,8 +341,8 @@ export default function AdminUsersPage() {
                             onClick={() => setPage(page)}
                             className={`min-w-8 rounded-lg border px-2 py-1.5 text-center font-semibold transition-colors duration-150 ${
                               isCurrent
-                                ? "border-blue-600 bg-blue-600 text-white"
-                                : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                                ? "border-transparent bg-blue-600 text-white shadow-clay-primary"
+                                : "border-transparent bg-white text-slate-600 shadow-clay-btn hover:text-slate-900"
                             }`}
                           >
                             {page}
@@ -354,7 +354,7 @@ export default function AdminUsersPage() {
                         type="button"
                         onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                         disabled={safePage === totalPages}
-                        className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 font-medium text-slate-600 transition-colors duration-150 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                        className="rounded-xl bg-white px-2.5 py-1.5 font-medium text-slate-600 shadow-clay-btn transition-all duration-150 hover:text-slate-900 active:shadow-clay-pressed disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         Next
                       </button>
@@ -420,7 +420,7 @@ export default function AdminUsersPage() {
             </p>
           </div>
           {formError && (
-            <p role="alert" className="rounded-lg bg-rose-50 px-3 py-2 text-sm font-medium text-rose-600">
+            <p role="alert" className="rounded-xl bg-rose-50 px-3 py-2 shadow-clay-chip text-sm font-medium text-rose-600">
               {formError}
             </p>
           )}
@@ -481,7 +481,7 @@ export default function AdminUsersPage() {
               </select>
             </div>
             {formError && (
-              <p role="alert" className="rounded-lg bg-rose-50 px-3 py-2 text-sm font-medium text-rose-600">
+              <p role="alert" className="rounded-xl bg-rose-50 px-3 py-2 shadow-clay-chip text-sm font-medium text-rose-600">
                 {formError}
               </p>
             )}

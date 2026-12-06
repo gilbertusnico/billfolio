@@ -7,7 +7,7 @@ import { useToast } from "../../components/Toast";
 import { friendlyError } from "../../lib/api";
 
 const FIELD_CLASS =
-  "w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors duration-200 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20";
+  "w-full rounded-xl border border-slate-200/70 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 shadow-clay-inset placeholder:text-slate-400 transition-[background-color,border-color,box-shadow] duration-200 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20";
 
 interface CompanyDraft {
   companyName: string;
@@ -95,7 +95,7 @@ export default function OnboardingPage() {
     <div className="flex min-h-screen flex-col bg-slate-950">
       {/* Top bar */}
       <header className="flex items-center gap-3 px-6 py-5">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 shadow-lg shadow-blue-600/40">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 shadow-clay-primary">
           <Receipt className="h-5 w-5 text-white" />
         </div>
         <div className="leading-tight">
@@ -129,10 +129,10 @@ export default function OnboardingPage() {
             ))}
           </ol>
 
-          <div className="animate-scale-in rounded-2xl bg-white p-6 shadow-2xl sm:p-8">
+          <div className="animate-scale-in rounded-3xl bg-white p-6 shadow-clay-modal sm:p-8">
             {done ? (
               <div className="flex flex-col items-center py-6 text-center">
-                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100">
+                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 shadow-clay-chip">
                   <Check className="h-7 w-7 text-emerald-600" strokeWidth={2.5} />
                 </span>
                 <h1 className="mt-4 text-xl font-extrabold tracking-tight text-slate-900">
@@ -199,7 +199,7 @@ export default function OnboardingPage() {
                     <label className="cursor-pointer">
                       <span className="sr-only">Choose a logo image</span>
                       <input type="file" accept="image/*" className="sr-only" onChange={handleLogo} />
-                      <span className="inline-flex items-center gap-2 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-600 transition-all duration-150 ease-out hover:border-blue-400 hover:text-blue-600 active:scale-[0.97]">
+                      <span className="inline-flex items-center gap-2 rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-600 transition-all duration-150 ease-out hover:border-blue-400 hover:text-blue-600 active:scale-[0.97]">
                         <Building2 className="h-4 w-4" />
                         {draft.logoUrl ? "Change logo" : "Upload logo"}
                       </span>
@@ -208,7 +208,7 @@ export default function OnboardingPage() {
                 </div>
 
                 {error && (
-                  <p role="alert" className="mt-4 rounded-lg bg-rose-50 px-3 py-2 text-sm font-medium text-rose-600">
+                  <p role="alert" className="mt-4 rounded-xl bg-rose-50 px-3 py-2 shadow-clay-chip text-sm font-medium text-rose-600">
                     {error}
                   </p>
                 )}
@@ -219,7 +219,7 @@ export default function OnboardingPage() {
                   </button>
                   <button
                     type="submit"
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 transition-all duration-300 ease-out hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-600/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.97]"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-clay-primary transition-all duration-300 ease-out hover:bg-blue-700 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.97]"
                   >
                     Continue
                     <ArrowRight className="h-4 w-4" />
@@ -235,9 +235,9 @@ export default function OnboardingPage() {
                   Confirm the details — you can always change them later in Settings.
                 </p>
 
-                <dl className="mt-6 space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-sm">
+                <dl className="mt-6 space-y-3 rounded-2xl bg-slate-50 p-4 shadow-clay-inset text-sm">
                   <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-white">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white shadow-clay-btn">
                       {draft.logoUrl ? (
                         <img src={draft.logoUrl} alt="" className="h-full w-full object-contain" />
                       ) : (
@@ -258,7 +258,7 @@ export default function OnboardingPage() {
                 </dl>
 
                 {error && (
-                  <p role="alert" className="mt-4 rounded-lg bg-rose-50 px-3 py-2 text-sm font-medium text-rose-600">
+                  <p role="alert" className="mt-4 rounded-xl bg-rose-50 px-3 py-2 shadow-clay-chip text-sm font-medium text-rose-600">
                     {error}
                   </p>
                 )}
@@ -275,7 +275,7 @@ export default function OnboardingPage() {
                   <button
                     type="submit"
                     disabled={creating}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 transition-all duration-300 ease-out hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-600/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-clay-primary transition-all duration-300 ease-out hover:bg-blue-700 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60"
                   >
                     {creating ? "Creating workspace…" : "Create Workspace"}
                   </button>

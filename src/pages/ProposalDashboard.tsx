@@ -106,7 +106,7 @@ export default function ProposalDashboard() {
       </div>
 
       {loadError && (
-        <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">
+        <div role="alert" className="rounded-2xl bg-rose-50 p-4 shadow-clay-chip text-sm text-rose-700">
           <p>{loadError}</p>
           <button type="button" onClick={() => void load()} className="mt-2 font-semibold underline">
             Try again
@@ -114,7 +114,7 @@ export default function ProposalDashboard() {
         </div>
       )}
 
-      <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <section className="overflow-hidden rounded-3xl bg-white shadow-clay-card">
         <div className="border-b border-slate-100 px-5 py-4">
           <h3 className="font-bold text-slate-900">Your proposals in this workspace</h3>
         </div>
@@ -130,7 +130,7 @@ export default function ProposalDashboard() {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <h4 className="truncate font-bold text-slate-900">{proposal.title}</h4>
-                    <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${STATUS_STYLES[proposal.status]}`}>
+                    <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold shadow-clay-chip ${STATUS_STYLES[proposal.status]}`}>
                       {proposal.status}
                     </span>
                   </div>
@@ -176,7 +176,7 @@ export default function ProposalDashboard() {
                       target="_blank"
                       rel="noreferrer"
                       aria-label={`Open public view for ${proposal.title}`}
-                      className="inline-flex items-center justify-center rounded-lg border border-slate-200 p-2.5 text-slate-600 hover:bg-slate-50"
+                      className="inline-flex items-center justify-center rounded-xl bg-white p-2.5 text-slate-600 shadow-clay-btn hover:text-slate-900 active:shadow-clay-pressed"
                     >
                       <ExternalLink className="h-4 w-4" />
                     </Link>
@@ -187,7 +187,7 @@ export default function ProposalDashboard() {
           </div>
         ) : !loadError ? (
           <div className="flex flex-col items-center px-6 py-14 text-center">
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 text-blue-600">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 text-blue-600 shadow-clay-chip">
               <FilePlus2 className="h-5 w-5" />
             </span>
             <h4 className="mt-4 font-bold text-slate-900">No proposals yet</h4>

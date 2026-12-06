@@ -146,7 +146,7 @@ export default function CompanySwitcher({ onClose }: CompanySwitcherProps) {
           role="menu"
           aria-label="Workspaces"
           onKeyDown={onMenuKeyDown}
-          className="animate-fade-in absolute inset-x-3 top-[calc(100%+0.5rem)] z-50 overflow-hidden rounded-xl border border-white/10 bg-slate-900 shadow-2xl ring-1 ring-black/40"
+          className="animate-fade-in absolute inset-x-3 top-[calc(100%+0.5rem)] z-50 overflow-hidden rounded-2xl bg-slate-900 shadow-clay-dark"
         >
           <div className="max-h-64 overflow-y-auto py-1.5">
             {companies.map((c) => {

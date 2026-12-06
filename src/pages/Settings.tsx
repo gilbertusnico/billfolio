@@ -26,7 +26,7 @@ interface BankDraft {
 const EMPTY_BANK: BankDraft = { name: "", accountNumber: "", holder: "" };
 
 const FIELD_CLASS =
-  "w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors duration-200 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20";
+  "w-full rounded-xl border border-slate-200/70 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 shadow-clay-inset placeholder:text-slate-400 transition-[background-color,border-color,box-shadow] duration-200 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20";
 
 function Panel({
   title,
@@ -38,7 +38,7 @@ function Panel({
   children: React.ReactNode;
 }) {
   return (
-    <section className="animate-fade-in overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <section className="animate-fade-in overflow-hidden rounded-3xl bg-white shadow-clay-card">
       <div className="border-b border-slate-100 px-5 pb-4 pt-5 sm:px-6">
         <h2 className="font-bold text-slate-900">{title}</h2>
         {description && <p className="mt-0.5 text-sm text-slate-500">{description}</p>}
@@ -266,7 +266,7 @@ export default function Settings() {
         ) : (
           <div className="space-y-4">
             <div className="flex flex-wrap items-end gap-4">
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-slate-50 shadow-clay-inset">
                 {profile.logoUrl ? (
                   <img src={profile.logoUrl} alt="Company logo" className="h-full w-full object-contain" />
                 ) : (
@@ -277,7 +277,7 @@ export default function Settings() {
                 <label className="cursor-pointer">
                   <span className="sr-only">Choose a logo image</span>
                   <input type="file" accept="image/*" className="sr-only" onChange={onLogoFile} />
-                  <span className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 transition-all duration-150 ease-out hover:border-blue-400 hover:text-blue-600 active:scale-[0.97]">
+                  <span className="inline-flex cursor-pointer items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold bg-white text-slate-700 shadow-clay-btn transition-all duration-150 ease-out hover:-translate-y-0.5 hover:text-blue-600 active:shadow-clay-pressed active:scale-[0.97]">
                     <ImagePlus className="h-4 w-4" />
                     {profile.logoUrl ? "Change Logo" : "Upload Logo"}
                   </span>
@@ -353,7 +353,7 @@ export default function Settings() {
       >
         <div className="space-y-3">
           {data.bankAccounts.length === 0 ? (
-            <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-slate-300 px-6 py-8 text-center">
+            <div className="flex flex-col items-center gap-2 rounded-2xl border border-dashed border-slate-300 px-6 py-8 text-center">
               <Banknote className="h-6 w-6 text-slate-300" />
               <p className="text-sm font-semibold text-slate-600">No bank accounts yet</p>
               <p className="text-xs text-slate-400">
@@ -364,7 +364,7 @@ export default function Settings() {
             data.bankAccounts.map((account) => (
               <div
                 key={account.id}
-                className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3"
+                className="flex items-center justify-between gap-3 rounded-2xl bg-slate-50 px-4 py-3 shadow-clay-inset"
               >
                 <div className="min-w-0">
                   <p className="truncate text-sm font-bold text-slate-900">{account.name}</p>
@@ -430,14 +430,14 @@ export default function Settings() {
         description="Sign-in credentials and details for your BillFolio account."
       >
         <div className="flex flex-wrap items-center gap-4">
-          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 text-base font-extrabold text-white">
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 shadow-clay-primary text-base font-extrabold text-white">
             {(userProfile?.username ?? "?").charAt(0).toUpperCase()}
           </span>
           <div className="min-w-0 flex-1">
             <p className="flex flex-wrap items-center gap-2 font-bold text-slate-900">
               {userProfile?.username ?? "…"}
               {isSuperAdmin && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-violet-100 px-2.5 py-1 text-xs font-semibold text-violet-700">
+                <span className="inline-flex items-center gap-1 rounded-full bg-violet-100 px-2.5 py-1 shadow-clay-chip text-xs font-semibold text-violet-700">
                   <ShieldCheck className="h-3.5 w-3.5" />
                   Super Admin
                 </span>
@@ -477,7 +477,7 @@ export default function Settings() {
             />
           </div>
           {pwError && (
-            <p role="alert" className="rounded-lg bg-rose-50 px-3 py-2 text-sm font-medium text-rose-600 sm:col-span-2">
+            <p role="alert" className="rounded-xl bg-rose-50 px-3 py-2 shadow-clay-chip text-sm font-medium text-rose-600 sm:col-span-2">
               {pwError}
             </p>
           )}
@@ -544,7 +544,7 @@ export default function Settings() {
             />
           </div>
           {bankError && (
-            <p className="rounded-lg bg-rose-50 px-3 py-2 text-sm font-medium text-rose-600">
+            <p className="rounded-xl bg-rose-50 px-3 py-2 shadow-clay-chip text-sm font-medium text-rose-600">
               {bankError}
             </p>
           )}

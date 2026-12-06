@@ -173,10 +173,10 @@ export default function ClientProposal() {
   const isApproved = proposalStatus === "APPROVED";
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-8 sm:px-6 sm:py-12">
+    <main className="min-h-screen bg-slate-100 px-4 py-8 sm:px-6 sm:py-12">
       <div className="mx-auto max-w-3xl">
         <header className="mb-6 flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white">
+          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-clay-primary">
             <Receipt className="h-5 w-5" />
           </span>
           <div>
@@ -186,17 +186,17 @@ export default function ClientProposal() {
         </header>
 
         {loading ? (
-          <div className="flex items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white p-16 text-sm text-slate-500">
+          <div className="flex items-center justify-center gap-3 rounded-3xl bg-white p-16 shadow-clay-card text-sm text-slate-500">
             <LoaderCircle className="h-5 w-5 animate-spin" /> Loading proposal…
           </div>
         ) : error || !proposal ? (
-          <div role="alert" className="rounded-2xl border border-rose-200 bg-white p-8 text-center shadow-sm">
+          <div role="alert" className="rounded-3xl bg-white p-8 text-center shadow-clay-card">
             <AlertCircle className="mx-auto h-8 w-8 text-rose-500" />
             <h1 className="mt-3 text-xl font-bold text-slate-900">Proposal unavailable</h1>
             <p className="mt-2 text-sm text-slate-600">{error ?? "This proposal could not be found."}</p>
           </div>
         ) : (
-          <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <article className="overflow-hidden rounded-3xl bg-white shadow-clay-card">
             <div className="border-b border-slate-100 bg-gradient-to-br from-blue-50 to-white px-6 py-8 sm:px-9">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-600">Project Proposal</p>
               <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">{proposal.title}</h1>
@@ -212,7 +212,7 @@ export default function ClientProposal() {
 
               <section>
                 <h2 className="text-sm font-bold text-slate-900">Pricing</h2>
-                <div className="mt-3 divide-y divide-slate-100 rounded-xl border border-slate-200">
+                <div className="mt-3 divide-y divide-slate-100 overflow-hidden rounded-2xl bg-white shadow-clay-btn">
                   {!!proposal.addons?.length &&
                     (canRespond ||
                       proposal.addons.some((addon) => addon.is_selected || addon.is_required)) && (
@@ -273,8 +273,8 @@ export default function ClientProposal() {
                   <h2 className="text-sm font-bold text-slate-900">Project milestones</h2>
                   <ol className="mt-3 space-y-3">
                     {proposal.milestones.map((milestone, index) => (
-                      <li key={milestone.id} className="flex gap-3 rounded-xl border border-slate-100 p-4">
-                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-50 text-xs font-bold text-blue-700">{index + 1}</span>
+                      <li key={milestone.id} className="flex gap-3 rounded-2xl bg-slate-50 p-4 shadow-clay-inset">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-50 text-xs font-bold text-blue-700 shadow-clay-chip">{index + 1}</span>
                         <div>
                           <h3 className="text-sm font-semibold text-slate-900">{milestone.title}</h3>
                           {milestone.description && <p className="mt-1 text-sm leading-5 text-slate-600">{milestone.description}</p>}
@@ -297,7 +297,7 @@ export default function ClientProposal() {
                         onSignatureChange={setHasSignature}
                       />
                     </div>
-                    <label className="mt-4 flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-5 text-slate-700">
+                    <label className="mt-4 flex cursor-pointer items-start gap-3 rounded-2xl bg-slate-50 p-4 text-sm leading-5 shadow-clay-inset text-slate-700">
                       <input
                         type="checkbox"
                         checked={acceptedTerms}
@@ -308,13 +308,13 @@ export default function ClientProposal() {
                       <span>Saya menyetujui rincian scope dan nilai proposal ini.</span>
                     </label>
                   </section>
-                  <section className="rounded-xl border border-blue-100 bg-blue-50/60 p-5">
+                  <section className="rounded-2xl bg-blue-50 p-5 shadow-clay-inset">
                     <p className="text-sm leading-6 text-slate-700">Review the project details above and submit your decision.</p>
                     <div className="mt-4 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-                      <button type="button" disabled={responding} onClick={() => void respond("REJECTED")} className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50">
+                      <button type="button" disabled={responding} onClick={() => void respond("REJECTED")} className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-clay-btn transition-all hover:text-slate-900 active:shadow-clay-pressed disabled:opacity-50">
                         <XCircle className="h-4 w-4" /> Decline
                       </button>
-                      <button type="button" disabled={responding} onClick={() => void respond("APPROVED")} className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50">
+                      <button type="button" disabled={responding} onClick={() => void respond("APPROVED")} className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-clay-primary transition-all hover:bg-blue-700 active:shadow-clay-pressed disabled:opacity-50">
                         {responding ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <CheckCircle2 className="h-4 w-4" />}
                         Approve proposal
                       </button>
@@ -322,9 +322,9 @@ export default function ClientProposal() {
                   </section>
                 </>
               ) : isApproved ? (
-                <section className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 sm:p-6">
+                <section className="rounded-3xl bg-emerald-50 p-5 shadow-clay-card sm:p-6">
                   <div className="flex items-start gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 shadow-clay-chip">
                       <CheckCircle2 className="h-5 w-5" />
                     </span>
                     <div>
@@ -333,7 +333,7 @@ export default function ClientProposal() {
                     </div>
                   </div>
                   {proposal.client_signature_path && (
-                    <div className="mt-5 rounded-xl border border-emerald-200 bg-white p-4">
+                    <div className="mt-5 rounded-2xl bg-white p-4 shadow-clay-btn">
                       <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Client e-signature</p>
                       {signatureUrl ? (
                         <img
@@ -354,12 +354,12 @@ export default function ClientProposal() {
                   {proposal.dp_invoice_id ? (
                     <Link
                       to={`/i/${proposal.dp_invoice_id}`}
-                      className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+                      className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-clay-accent transition-all hover:-translate-y-0.5 hover:bg-emerald-700 active:shadow-clay-pressed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
                     >
                       <Receipt className="h-4 w-4" /> View DP invoice ({formatIDR(Number(proposal.dp_amount))})
                     </Link>
                   ) : (
-                    <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4">
+                    <div className="mt-5 rounded-2xl bg-amber-50 p-4 shadow-clay-chip">
                       <p className="text-sm text-amber-800">
                         {invoiceError ?? "Preparing the down-payment invoice…"}
                       </p>
@@ -378,7 +378,7 @@ export default function ClientProposal() {
                   )}
                 </section>
               ) : (
-                <div className="flex items-center gap-2 rounded-xl bg-slate-50 p-4 text-sm font-semibold text-slate-700">
+                <div className="flex items-center gap-2 rounded-2xl bg-slate-50 p-4 text-sm font-semibold shadow-clay-inset text-slate-700">
                   {proposalStatus === "PAID" ? <CheckCircle2 className="h-5 w-5 text-emerald-600" /> : <AlertCircle className="h-5 w-5 text-slate-500" />}
                   Proposal status: {proposalStatus}
                 </div>

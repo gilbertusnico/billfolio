@@ -3,7 +3,7 @@ import type { InputHTMLAttributes } from "react";
 import { Eye, EyeOff } from "lucide-react";
 
 const BASE_CLASS =
-  "w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors duration-200 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20";
+  "w-full rounded-xl border border-slate-200/70 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 shadow-clay-inset placeholder:text-slate-400 transition-[background-color,border-color,box-shadow] duration-200 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20";
 
 interface PasswordInputProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "className"> {

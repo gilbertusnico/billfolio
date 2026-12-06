@@ -13,7 +13,7 @@ export default function StatusBadge({ status }: { status: string }) {
   const normalized = (status as InvoiceViewState | string) || "PENDING";
   return (
     <span
-      className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ${STYLES[normalized] ?? STYLES.DRAFT}`}
+      className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold shadow-clay-chip ${STYLES[normalized] ?? STYLES.DRAFT}`}
     >
       {getInvoiceBadgeLabel(normalized)}
     </span>

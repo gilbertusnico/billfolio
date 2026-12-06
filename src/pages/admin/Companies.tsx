@@ -188,7 +188,7 @@ export default function AdminCompaniesPage() {
         </p>
       </div>
 
-      <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <section className="overflow-hidden rounded-3xl bg-white shadow-clay-card">
         {loading ? (
           <div className="space-y-3 p-6">
             {[...Array(3)].map((_, i) => (
@@ -197,7 +197,7 @@ export default function AdminCompaniesPage() {
           </div>
         ) : companies.length === 0 ? (
           <div className="flex flex-col items-center gap-2 px-6 py-14 text-center">
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 shadow-clay-inset">
               <Building2 className="h-6 w-6 text-slate-400" />
             </span>
             <p className="font-bold text-slate-700">No companies yet</p>
@@ -253,7 +253,7 @@ export default function AdminCompaniesPage() {
                       className="flex flex-col gap-3 px-5 py-4 md:flex-row md:flex-wrap md:items-center md:gap-3"
                     >
                       <div className="flex min-w-0 flex-1 items-center gap-3">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-slate-50">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-slate-50 shadow-clay-inset">
                           {c.logoUrl ? (
                             <img src={c.logoUrl} alt="" className="h-full w-full object-contain p-0.5" />
                           ) : (
@@ -303,7 +303,7 @@ export default function AdminCompaniesPage() {
                         type="button"
                         onClick={() => setCompanyPage((p) => Math.max(1, p - 1))}
                         disabled={safeCompanyPage === 1}
-                        className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 font-medium text-slate-600 transition-colors duration-150 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                        className="rounded-xl bg-white px-2.5 py-1.5 font-medium text-slate-600 shadow-clay-btn transition-all duration-150 hover:text-slate-900 active:shadow-clay-pressed disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         Prev
                       </button>
@@ -325,8 +325,8 @@ export default function AdminCompaniesPage() {
                             onClick={() => setCompanyPage(page)}
                             className={`min-w-8 rounded-lg border px-2 py-1.5 text-center font-semibold transition-colors duration-150 ${
                               isCurrent
-                                ? "border-blue-600 bg-blue-600 text-white"
-                                : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                                ? "border-transparent bg-blue-600 text-white shadow-clay-primary"
+                                : "border-transparent bg-white text-slate-600 shadow-clay-btn hover:text-slate-900"
                             }`}
                           >
                             {page}
@@ -338,7 +338,7 @@ export default function AdminCompaniesPage() {
                         type="button"
                         onClick={() => setCompanyPage((p) => Math.min(companyTotalPages, p + 1))}
                         disabled={safeCompanyPage === companyTotalPages}
-                        className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 font-medium text-slate-600 transition-colors duration-150 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                        className="rounded-xl bg-white px-2.5 py-1.5 font-medium text-slate-600 shadow-clay-btn transition-all duration-150 hover:text-slate-900 active:shadow-clay-pressed disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         Next
                       </button>
@@ -447,7 +447,7 @@ export default function AdminCompaniesPage() {
                 type="button"
                 onClick={() => setAccessPage((p) => Math.max(1, p - 1))}
                 disabled={safeAccessPage === 1}
-                className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 font-medium text-slate-600 transition-colors duration-150 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-xl bg-white px-2.5 py-1.5 font-medium text-slate-600 shadow-clay-btn transition-all duration-150 hover:text-slate-900 active:shadow-clay-pressed disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Prev
               </button>
@@ -469,8 +469,8 @@ export default function AdminCompaniesPage() {
                     onClick={() => setAccessPage(page)}
                     className={`min-w-8 rounded-lg border px-2 py-1.5 text-center font-semibold transition-colors duration-150 ${
                       isCurrent
-                        ? "border-blue-600 bg-blue-600 text-white"
-                        : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                        ? "border-transparent bg-blue-600 text-white shadow-clay-primary"
+                        : "border-transparent bg-white text-slate-600 shadow-clay-btn hover:text-slate-900"
                     }`}
                   >
                     {page}
@@ -482,7 +482,7 @@ export default function AdminCompaniesPage() {
                 type="button"
                 onClick={() => setAccessPage((p) => Math.min(accessTotalPages, p + 1))}
                 disabled={safeAccessPage === accessTotalPages}
-                className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 font-medium text-slate-600 transition-colors duration-150 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-xl bg-white px-2.5 py-1.5 font-medium text-slate-600 shadow-clay-btn transition-all duration-150 hover:text-slate-900 active:shadow-clay-pressed disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Next
               </button>

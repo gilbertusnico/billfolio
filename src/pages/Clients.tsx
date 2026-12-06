@@ -66,8 +66,8 @@ export default function Clients() {
       </div>
 
       {clients.length === 0 ? (
-        <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100">
+        <div className="flex flex-col items-center gap-3 rounded-3xl border-2 border-dashed border-slate-200 bg-white px-6 py-16 shadow-clay-card text-center">
+          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 shadow-clay-inset">
             <UserRound className="h-6 w-6 text-slate-400" />
           </div>
           <p className="text-sm font-bold text-slate-900">No clients yet</p>
@@ -81,11 +81,11 @@ export default function Clients() {
           {clients.map((client) => (
             <li
               key={client.id}
-              className="group animate-fade-in rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 ease-in-out hover:-translate-y-0.5 hover:shadow-lg"
+              className="group animate-fade-in rounded-3xl bg-white p-5 shadow-clay-card transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-clay-card-lg"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 shadow-clay-chip">
                     <Building2 className="h-5 w-5" />
                   </div>
                   <div className="min-w-0">

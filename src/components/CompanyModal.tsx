@@ -15,7 +15,7 @@ export interface CompanyInput {
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
 
 const FIELD_CLASS =
-  "w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors duration-200 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20";
+  "w-full rounded-xl border border-slate-200/70 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 shadow-clay-inset placeholder:text-slate-400 transition-[background-color,border-color,box-shadow] duration-200 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20";
 
 interface CompanyModalProps {
   open: boolean;
@@ -86,7 +86,7 @@ export default function CompanyModal({
     <Modal open={open} title="Add New Workspace" onClose={onClose} dismissible={dismissible}>
       <form onSubmit={submit} className="space-y-4">
         <div className="flex flex-wrap items-center gap-4">
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+          <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-slate-50 shadow-clay-inset">
             {form.logoUrl ? (
               <img
                 src={form.logoUrl}
@@ -100,7 +100,7 @@ export default function CompanyModal({
           <label className="cursor-pointer">
             <span className="sr-only">Choose a logo image</span>
             <input type="file" accept="image/*" className="sr-only" onChange={onLogoFile} />
-            <span className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 transition-all duration-150 ease-out hover:border-blue-400 hover:text-blue-600 active:scale-[0.97]">
+            <span className="inline-flex cursor-pointer items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold bg-white text-slate-700 shadow-clay-btn transition-all duration-150 ease-out hover:-translate-y-0.5 hover:text-blue-600 active:shadow-clay-pressed active:scale-[0.97]">
               <ImagePlus className="h-4 w-4" />
               {form.logoUrl ? "Change Logo" : "Upload Logo"}
             </span>
@@ -160,7 +160,7 @@ export default function CompanyModal({
         </div>
 
         {error && (
-          <p className="rounded-lg bg-rose-50 px-3 py-2 text-sm font-medium text-rose-600">
+          <p className="rounded-xl bg-rose-50 px-3 py-2 shadow-clay-chip text-sm font-medium text-rose-600">
             {error}
           </p>
         )}

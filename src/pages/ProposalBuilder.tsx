@@ -245,17 +245,17 @@ export default function ProposalBuilder() {
       </div>
 
       {loadingProposal ? (
-        <div className="flex items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white p-12 text-sm text-slate-500">
+        <div className="flex items-center justify-center gap-3 rounded-3xl bg-white p-12 shadow-clay-card text-sm text-slate-500">
           <LoaderCircle className="h-5 w-5 animate-spin" /> Loading proposal…
         </div>
       ) : editUnavailable ? (
-        <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">
+        <div role="alert" className="rounded-2xl bg-rose-50 p-4 shadow-clay-chip text-sm text-rose-700">
           <p>{formError}</p>
           <Link to="/proposals" className="mt-2 inline-block font-semibold underline">Back to proposals</Link>
         </div>
       ) : (
       <form onSubmit={saveProposal} className="space-y-5">
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+        <section className="rounded-3xl bg-white p-5 shadow-clay-card sm:p-6">
           <h3 className="font-bold text-slate-900">Client and project</h3>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <div>
@@ -292,7 +292,7 @@ export default function ProposalBuilder() {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+        <section className="rounded-3xl bg-white p-5 shadow-clay-card sm:p-6">
           <h3 className="font-bold text-slate-900">Pricing</h3>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <label>
@@ -335,7 +335,7 @@ export default function ProposalBuilder() {
           </label>
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+        <section className="rounded-3xl bg-white p-5 shadow-clay-card sm:p-6">
           <div className="flex items-center justify-between gap-3">
             <div>
               <h3 className="font-bold text-slate-900">Add-ons</h3>
@@ -347,7 +347,7 @@ export default function ProposalBuilder() {
           </div>
           <div className="mt-4 space-y-3">
             {addons.map((addon, index) => (
-              <div key={index} className="grid gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:grid-cols-2">
+              <div key={index} className="grid gap-3 rounded-2xl bg-slate-50 p-4 shadow-clay-inset sm:grid-cols-2">
                 <label>
                   <span className="label">Title</span>
                   <input className={inputClass} maxLength={150} value={addon.title} onChange={(event) => setAddons((rows) => rows.map((row, i) => i === index ? { ...row, title: event.target.value } : row))} />
@@ -381,11 +381,11 @@ export default function ProposalBuilder() {
                 </button>
               </div>
             ))}
-            {!addons.length && <p className="rounded-xl border border-dashed border-slate-300 p-5 text-center text-sm text-slate-500">No add-ons added.</p>}
+            {!addons.length && <p className="rounded-2xl border border-dashed border-slate-300 p-5 text-center text-sm text-slate-500">No add-ons added.</p>}
           </div>
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+        <section className="rounded-3xl bg-white p-5 shadow-clay-card sm:p-6">
           <div className="flex items-center justify-between gap-3">
             <div>
               <h3 className="font-bold text-slate-900">Milestones</h3>
@@ -397,7 +397,7 @@ export default function ProposalBuilder() {
           </div>
           <div className="mt-4 space-y-3">
             {milestones.map((milestone, index) => (
-              <div key={index} className="grid gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:grid-cols-2">
+              <div key={index} className="grid gap-3 rounded-2xl bg-slate-50 p-4 shadow-clay-inset sm:grid-cols-2">
                 <label>
                   <span className="label">Milestone title</span>
                   <input className={inputClass} maxLength={150} value={milestone.title} onChange={(event) => setMilestones((rows) => rows.map((row, i) => i === index ? { ...row, title: event.target.value } : row))} />
@@ -411,11 +411,11 @@ export default function ProposalBuilder() {
                 </button>
               </div>
             ))}
-            {!milestones.length && <p className="rounded-xl border border-dashed border-slate-300 p-5 text-center text-sm text-slate-500">No milestones added.</p>}
+            {!milestones.length && <p className="rounded-2xl border border-dashed border-slate-300 p-5 text-center text-sm text-slate-500">No milestones added.</p>}
           </div>
         </section>
 
-        {formError && <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">{formError}</p>}
+        {formError && <p role="alert" className="rounded-2xl bg-rose-50 p-4 shadow-clay-chip text-sm text-rose-700">{formError}</p>}
         <div className="flex justify-end gap-3">
           <Button type="button" variant="secondary" onClick={() => navigate("/proposals")}>Cancel</Button>
           <Button type="submit" disabled={saving}>

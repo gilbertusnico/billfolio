@@ -23,7 +23,7 @@ import AdminCompanies from "./pages/admin/Companies";
 
 function FullScreenLoading() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-slate-50">
+    <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-slate-100">
       <LoaderCircle className="h-8 w-8 animate-spin text-blue-600" />
       <p className="text-sm font-medium text-slate-500">Loading BillFolio…</p>
     </div>
@@ -97,7 +97,7 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, { error: Error
   render() {
     if (this.state.error) {
       return (
-        <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-slate-50 px-6 text-center">
+        <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-slate-100 px-6 text-center">
           <span className="flex h-12 w-12 items-center justify-center rounded-full bg-rose-100">
             <AlertTriangle className="h-6 w-6 text-rose-600" />
           </span>
@@ -111,12 +111,12 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, { error: Error
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-300 ease-out hover:bg-blue-700 active:scale-[0.97]"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-clay-primary transition-all duration-300 ease-out hover:bg-blue-700 active:scale-[0.97]"
           >
             <RotateCcw className="h-4 w-4" />
             Reload page
           </button>
-          <details className="mt-2 w-full max-w-md rounded-xl border border-slate-200 bg-white p-3 text-left">
+          <details className="mt-2 w-full max-w-md rounded-2xl bg-white p-3 text-left shadow-clay-card">
             <summary className="cursor-pointer text-xs font-semibold text-slate-500">Error details</summary>
             <pre className="mt-2 overflow-x-auto whitespace-pre-wrap break-all font-mono text-xs text-rose-600">
               {this.state.error.message}

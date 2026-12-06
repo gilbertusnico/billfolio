@@ -8,7 +8,7 @@ import { signInWithUsername } from "../lib/api";
 import PasswordInput from "../components/PasswordInput";
 
 const FIELD_CLASS =
-  "w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors duration-200 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20";
+  "w-full rounded-xl border border-slate-200/70 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 shadow-clay-inset placeholder:text-slate-400 transition-[background-color,border-color,box-shadow] duration-200 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20";
 
 const FEATURES = [
   { icon: FileText, text: "Beautiful invoices, printed & emailed in seconds" },
@@ -56,7 +56,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white lg:grid lg:grid-cols-2">
+    <div className="min-h-screen bg-slate-100 lg:grid lg:grid-cols-2">
       {/* Brand panel */}
       <aside className="relative hidden overflow-hidden bg-slate-950 lg:flex lg:flex-col lg:justify-between lg:p-12">
         <div
@@ -69,7 +69,7 @@ export default function LoginPage() {
         />
 
         <div className="relative flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 shadow-lg shadow-blue-600/40">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 shadow-clay-primary">
             <Receipt className="h-6 w-6 text-white" />
           </div>
           <div className="leading-tight">
@@ -86,7 +86,7 @@ export default function LoginPage() {
           <ul className="mt-8 space-y-4">
             {FEATURES.map(({ icon: Icon, text }) => (
               <li key={text} className="flex items-center gap-3 text-sm font-medium text-slate-300">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/5 ring-1 ring-white/10">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/5 shadow-clay-dark">
                   <Icon className="h-4.5 w-4.5 text-blue-400" />
                 </span>
                 {text}
@@ -99,9 +99,9 @@ export default function LoginPage() {
 
       {/* Form panel */}
       <main className="flex min-h-screen flex-col items-center justify-center px-6 py-12">
-        <div className="w-full max-w-sm">
+        <div className="w-full max-w-sm rounded-3xl bg-white p-6 shadow-clay-card sm:p-8">
           <div className="mb-8 flex items-center gap-3 lg:hidden">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 shadow-lg shadow-blue-600/40">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 shadow-clay-primary">
               <Receipt className="h-5 w-5 text-white" />
             </div>
             <div className="leading-tight">
@@ -154,7 +154,7 @@ export default function LoginPage() {
             </div>
 
             {error && (
-              <p role="alert" className="rounded-lg bg-rose-50 px-3 py-2 text-sm font-medium text-rose-600">
+              <p role="alert" className="rounded-xl bg-rose-50 px-3 py-2 shadow-clay-chip text-sm font-medium text-rose-600">
                 {error}
               </p>
             )}
@@ -162,7 +162,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 transition-all duration-300 ease-out hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-600/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60"
+              className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-clay-primary transition-all duration-300 ease-out hover:bg-blue-700 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60"
             >
               {submitting ? "Signing in…" : "Sign In"}
             </button>

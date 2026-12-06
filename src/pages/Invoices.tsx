@@ -299,7 +299,7 @@ export default function Invoices() {
         </div>
       </div>
 
-      <div className="flex flex-wrap items-end gap-x-4 gap-y-3 rounded-xl border border-slate-200 bg-white px-4 py-3.5">
+      <div className="flex flex-wrap items-end gap-x-4 gap-y-3 rounded-3xl bg-white px-5 py-4 shadow-clay-card">
         <div className="flex flex-col gap-1.5">
           <label htmlFor="invoices-from" className="label">
             From
@@ -382,8 +382,8 @@ export default function Invoices() {
               }}
               className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.97] ${
                 active
-                  ? "border-blue-600 bg-blue-600 text-white shadow-sm"
-                  : "border-slate-200 bg-white text-slate-500 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600"
+                  ? "border-transparent bg-blue-600 text-white shadow-clay-primary"
+                  : "border-transparent bg-white text-slate-500 shadow-clay-btn hover:text-blue-600"
               }`}
             >
               {label}{" "}
@@ -395,10 +395,10 @@ export default function Invoices() {
         })}
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow duration-300 hover:shadow-lg">
+      <div className="overflow-hidden rounded-3xl bg-white shadow-clay-card">
         {data.invoices.length === 0 ? (
           <div className="flex flex-col items-center gap-3 px-6 py-16 text-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 shadow-clay-inset">
               <Receipt className="h-6 w-6 text-slate-400" />
             </div>
             <p className="text-sm font-bold text-slate-900">No invoices yet</p>
@@ -628,7 +628,7 @@ export default function Invoices() {
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={safePage <= 1}
                 aria-label="Previous page"
-                className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-semibold text-slate-600 transition-all duration-200 hover:bg-slate-50 disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.97]"
+                className="inline-flex cursor-pointer items-center gap-1 rounded-xl bg-white px-3 py-1.5 text-sm font-semibold text-slate-600 shadow-clay-btn transition-all duration-200 hover:text-slate-900 active:shadow-clay-pressed disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.97]"
               >
                 <ChevronLeft className="h-4 w-4" />
                 Prev
@@ -637,7 +637,7 @@ export default function Invoices() {
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                 disabled={safePage >= totalPages}
                 aria-label="Next page"
-                className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-semibold text-slate-600 transition-all duration-200 hover:bg-slate-50 disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.97]"
+                className="inline-flex cursor-pointer items-center gap-1 rounded-xl bg-white px-3 py-1.5 text-sm font-semibold text-slate-600 shadow-clay-btn transition-all duration-200 hover:text-slate-900 active:shadow-clay-pressed disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.97]"
               >
                 Next
                 <ChevronRight className="h-4 w-4" />

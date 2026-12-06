@@ -69,7 +69,7 @@ export default function SignatureCanvas({
 
   return (
     <div>
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+      <div className="overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-clay-inset">
         <canvas
           ref={(canvas) => {
             canvasRef.current = canvas;
