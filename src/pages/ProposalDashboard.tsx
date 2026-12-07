@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import Button, { ButtonLink } from "../components/Button";
 import { useToast } from "../components/Toast";
 import { useInvoiceData } from "../context/InvoiceDataContext";
-import { fetchAgencyProposals, markProposalSent } from "../lib/proposal";
+import { daysUntilExpiry, effectiveProposalStatus, fetchAgencyProposals, formatProposalDate, markProposalSent } from "../lib/proposal";
 import type { Proposal, ProposalStatus } from "../lib/proposal";
 import { formatDate, formatIDR } from "../lib/format";
 
@@ -77,7 +77,13 @@ export default function ProposalDashboard() {
     try {
       await markProposalSent(proposal.id, user.id, activeCompanyId);
       setProposals((current) =>
-        current.map((item) => (item.id === proposal.id ? { ...item, status: "SENT" } : item))
+        current.map((item) => {
+          if (item.id !== proposal.id) return item;
+          // Mirrors the database trigger: the link clock starts when it is sent.
+          const sentAt = new Date();
+          const expiresAt = new Date(sentAt.getTime() + (item.validity_days ?? 30) * 86_400_000);
+          return { ...item, status: "SENT", sent_at: sentAt.toISOString(), expires_at: expiresAt.toISOString() };
+        })
       );
       showToast("Proposal marked as sent.");
       await copyLink(proposal);
@@ -125,13 +131,16 @@ export default function ProposalDashboard() {
           </div>
         ) : proposals.length ? (
           <div className="divide-y divide-slate-100">
-            {paginatedProposals.map((proposal) => (
+            {paginatedProposals.map((proposal) => {
+              const status = effectiveProposalStatus(proposal);
+              const daysLeft = status === "SENT" && proposal.expires_at ? daysUntilExpiry(proposal.expires_at) : null;
+              return (
               <article key={proposal.id} className="flex flex-col gap-4 px-5 py-5 sm:flex-row sm:items-center">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <h4 className="truncate font-bold text-slate-900">{proposal.title}</h4>
-                    <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold shadow-clay-chip ${STATUS_STYLES[proposal.status]}`}>
-                      {proposal.status}
+                    <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold shadow-clay-chip ${STATUS_STYLES[status]}`}>
+                      {status}
                     </span>
                   </div>
                   <p className="mt-1 text-sm text-slate-600">
@@ -140,17 +149,28 @@ export default function ProposalDashboard() {
                   </p>
                   <p className="mt-1 text-xs text-slate-400">
                     {formatDate(proposal.created_at.slice(0, 10))} · {formatIDR(Number(proposal.total_amount ?? proposal.base_price))}
+                    {daysLeft !== null && (
+                      <span className={daysLeft <= 3 ? "font-semibold text-amber-600" : undefined}>
+                        {" · "}
+                        {daysLeft === 0 ? "Link expires today" : `Link expires in ${daysLeft} day${daysLeft === 1 ? "" : "s"}`}
+                      </span>
+                    )}
+                    {status === "EXPIRED" && proposal.expires_at && (
+                      <span className="font-semibold text-amber-600">
+                        {" · "}Link expired {formatProposalDate(proposal.expires_at)}
+                      </span>
+                    )}
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {proposal.status !== "APPROVED" && proposal.status !== "PAID" && (
+                  {status !== "APPROVED" && status !== "PAID" && (
                     <ButtonLink
                       to={`/proposals/${proposal.id}/edit`}
                       variant="secondary"
-                      aria-label={`Edit ${proposal.title}`}
+                      aria-label={status === "EXPIRED" ? `Edit and re-open ${proposal.title}` : `Edit ${proposal.title}`}
                     >
                       <Pencil className="h-4 w-4" />
-                      Edit
+                      {status === "EXPIRED" ? "Edit & re-open" : "Edit"}
                     </ButtonLink>
                   )}
                   {proposal.status === "DRAFT" && (
@@ -183,7 +203,8 @@ export default function ProposalDashboard() {
                   ) : null}
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
         ) : !loadError ? (
           <div className="flex flex-col items-center px-6 py-14 text-center">

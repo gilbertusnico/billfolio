@@ -46,6 +46,11 @@ export interface Proposal {
   payment_account_number: string | null;
   payment_account_holder: string | null;
   agency_whatsapp_number: string | null;
+  /** Link validity in days, counted from sent_at (migration 0032). */
+  validity_days?: number;
+  sent_at?: string | null;
+  /** Deadline for answering a SENT proposal; null until it is sent. */
+  expires_at?: string | null;
   addons?: ProposalAddon[];
   milestones?: ProposalMilestone[];
 }
@@ -69,6 +74,8 @@ export interface NewProposal {
   dpPercentage: number;
   paymentBank: { id: string; name: string; accountNumber: string; holder: string };
   agencyWhatsappNumber: string;
+  /** How long the client link stays open once the proposal is sent (1-365). */
+  validityDays: number;
   addons: { title: string; description: string; price: number; isRequired: boolean }[];
   milestones: { title: string; description: string }[];
 }
@@ -141,7 +148,7 @@ export interface ProposalValidationIssue {
  */
 export function validateProposalInput(input: Pick<
   NewProposal,
-  "title" | "clientName" | "clientEmail" | "basePrice" | "dpPercentage" | "addons" | "milestones"
+  "title" | "clientName" | "clientEmail" | "basePrice" | "dpPercentage" | "validityDays" | "addons" | "milestones"
 >): ProposalValidationIssue[] {
   const issues: ProposalValidationIssue[] = [];
   if (!String(input.title ?? "").trim()) {
@@ -159,6 +166,9 @@ export function validateProposalInput(input: Pick<
   }
   if (!Number.isInteger(input.dpPercentage) || input.dpPercentage < 1 || input.dpPercentage > 100) {
     issues.push({ message: "DP percentage must be a whole number from 1 to 100.", value: input.dpPercentage });
+  }
+  if (!Number.isInteger(input.validityDays) || input.validityDays < 1 || input.validityDays > 365) {
+    issues.push({ message: "Link validity must be a whole number of days from 1 to 365.", value: input.validityDays });
   }
   for (const addon of input.addons) {
     if (!String(addon.title ?? "").trim()) {
@@ -201,6 +211,7 @@ export async function createProposal(input: NewProposal): Promise<Proposal> {
       project_summary: input.projectSummary || null,
       base_price: input.basePrice,
       dp_percentage: input.dpPercentage,
+      validity_days: input.validityDays,
       payment_bank_name: input.paymentBank.name,
       payment_bank_account_id: input.paymentBank.id,
       payment_account_number: input.paymentBank.accountNumber,
@@ -291,6 +302,7 @@ export async function updateProposal(
       project_summary: input.projectSummary || null,
       base_price: input.basePrice,
       dp_percentage: input.dpPercentage,
+      validity_days: input.validityDays,
       payment_bank_account_id: input.paymentBank.id,
       payment_bank_name: input.paymentBank.name,
       payment_account_number: input.paymentBank.accountNumber,
@@ -331,6 +343,44 @@ export async function markProposalSent(
   }
 }
 
+/** Thrown when the client tries to answer a proposal whose link has expired. */
+export class ProposalExpiredError extends Error {
+  constructor() {
+    super("This proposal link has expired.");
+    this.name = "ProposalExpiredError";
+  }
+}
+
+/**
+ * Effective status: a SENT proposal past its deadline counts as EXPIRED even
+ * before the hourly job writes it (the server applies the same rule).
+ */
+export function effectiveProposalStatus(
+  proposal: Pick<Proposal, "status" | "expires_at">,
+  now: Date = new Date()
+): ProposalStatus {
+  if (proposal.status === "SENT" && proposal.expires_at && new Date(proposal.expires_at) <= now) {
+    return "EXPIRED";
+  }
+  return proposal.status;
+}
+
+/** Local calendar date of a timestamp, e.g. "19 Dec 2026". */
+export function formatProposalDate(iso: string): string {
+  return new Date(iso).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+}
+
+/** wa.me link to the agency, or null when no number is stored. */
+export function agencyWhatsappLink(number: string | null | undefined, message: string): string | null {
+  const digits = String(number ?? "").replace(/\D/g, "");
+  return digits ? `https://wa.me/${digits}?text=${encodeURIComponent(message)}` : null;
+}
+
+/** Whole days left before a SENT proposal's link expires (0 = expires today). */
+export function daysUntilExpiry(expiresAt: string, now: Date = new Date()): number {
+  return Math.max(0, Math.floor((new Date(expiresAt).getTime() - now.getTime()) / 86_400_000));
+}
+
 export async function respondToProposal(
   token: string,
   response: "APPROVED" | "REJECTED",
@@ -344,8 +394,11 @@ export async function respondToProposal(
     p_signature_url: signatureUrl,
   });
   if (error) throw error;
-  const result = data as { ok?: boolean; invoice_id?: string | null } | null;
-  if (!result?.ok) throw new Error("This proposal is no longer accepting a response.");
+  const result = data as { ok?: boolean; invoice_id?: string | null; reason?: string } | null;
+  if (!result?.ok) {
+    if (result?.reason === "expired") throw new ProposalExpiredError();
+    throw new Error("This proposal is no longer accepting a response.");
+  }
   return { invoiceId: result.invoice_id ?? null };
 }
 

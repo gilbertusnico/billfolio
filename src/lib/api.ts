@@ -480,6 +480,12 @@ export async function deleteBankAccountRow(accountId: string): Promise<void> {
   if (error) throw unwrap(error, "We couldn't delete the bank account.");
 }
 
+export async function fetchInvoiceRow(invoiceId: string): Promise<Invoice | null> {
+  const { data, error } = await supabase.from("invoices").select("*").eq("id", invoiceId).maybeSingle();
+  if (error) throw unwrap(error, "We couldn't reload the invoice.");
+  return data ? mapInvoice(data as unknown as InvoiceRow) : null;
+}
+
 export async function upsertInvoiceRow(companyId: string, invoice: Invoice): Promise<void> {
   const { error } = await supabase
     .from("invoices")

@@ -6,7 +6,8 @@ import Button from "../components/Button";
 import ClientCombobox from "../components/ClientCombobox";
 import { useToast } from "../components/Toast";
 import { useInvoiceData } from "../context/InvoiceDataContext";
-import { createProposal, fetchAgencyProposal, updateProposal } from "../lib/proposal";
+import { createProposal, effectiveProposalStatus, fetchAgencyProposal, updateProposal } from "../lib/proposal";
+import type { ProposalStatus } from "../lib/proposal";
 
 interface AddonDraft {
   title: string;
@@ -61,6 +62,8 @@ export default function ProposalBuilder() {
   const [summary, setSummary] = useState("");
   const [basePrice, setBasePrice] = useState("");
   const [dpPercentage, setDpPercentage] = useState("50");
+  const [validityDays, setValidityDays] = useState("30");
+  const [loadedStatus, setLoadedStatus] = useState<ProposalStatus | null>(null);
   const [paymentBankId, setPaymentBankId] = useState("");
   const [addons, setAddons] = useState<AddonDraft[]>([]);
   const [milestones, setMilestones] = useState<MilestoneDraft[]>([]);
@@ -109,6 +112,8 @@ export default function ProposalBuilder() {
         setSummary(proposal.project_summary ?? "");
         setBasePrice(formatPriceInput(String(proposal.base_price)));
         setDpPercentage(String(proposal.dp_percentage));
+        setValidityDays(String(proposal.validity_days ?? 30));
+        setLoadedStatus(effectiveProposalStatus(proposal));
         setPaymentBankId(proposal.payment_bank_account_id ?? "");
         setAddons((proposal.addons ?? []).map((addon) => ({
           title: addon.title,
@@ -149,8 +154,13 @@ export default function ProposalBuilder() {
     setFormError(null);
     const price = parsePriceInput(basePrice);
     const dp = Number(dpPercentage);
+    const days = Number(validityDays);
     if (!user || !activeCompanyId) {
       setFormError("Your session has expired. Sign in again to create a proposal.");
+      return;
+    }
+    if (!Number.isInteger(days) || days < 1 || days > 365) {
+      setFormError("Link validity must be a whole number of days from 1 to 365.");
       return;
     }
     if (!clientId || !clientName.trim()) {
@@ -208,6 +218,7 @@ export default function ProposalBuilder() {
         projectSummary: summary.trim(),
         basePrice: price,
         dpPercentage: dp,
+        validityDays: days,
         paymentBank,
         agencyWhatsappNumber,
         addons: completeAddons.map((addon) => ({
@@ -225,7 +236,7 @@ export default function ProposalBuilder() {
       };
       if (proposalId) {
         await updateProposal(proposalId, user.id, activeCompanyId, input);
-        showToast("Proposal updated.");
+        showToast(loadedStatus === "EXPIRED" ? "Proposal updated and its link re-opened." : "Proposal updated.");
       } else {
         const proposal = await createProposal(input);
         showToast("Proposal saved as draft.");
@@ -265,6 +276,12 @@ export default function ProposalBuilder() {
         </div>
       ) : (
       <form onSubmit={saveProposal} className="space-y-5">
+        {loadedStatus === "EXPIRED" && (
+          <div role="status" className="rounded-2xl bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800 shadow-clay-chip">
+            This proposal's client link has expired. Saving re-opens it for the number of days set under
+            “Link valid for”, starting now.
+          </div>
+        )}
         <section className="rounded-3xl bg-white p-5 shadow-clay-card sm:p-6">
           <h3 className="font-bold text-slate-900">Client and project</h3>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -319,6 +336,22 @@ export default function ProposalBuilder() {
             <label>
               <span className="label">DP Percentage (%)</span>
               <input className={inputClass} type="number" min="1" max="100" step="1" required value={dpPercentage} onChange={(event) => setDpPercentage(event.target.value)} />
+            </label>
+            <label>
+              <span className="label">Link valid for (days)</span>
+              <input
+                className={inputClass}
+                type="number"
+                min="1"
+                max="365"
+                step="1"
+                required
+                value={validityDays}
+                onChange={(event) => setValidityDays(event.target.value)}
+              />
+              <span className="mt-1 block text-xs text-slate-500">
+                Counted from when you mark the proposal as sent. After that the client sees “Proposal has been expired”.
+              </span>
             </label>
           </div>
           <label className="mt-4 block">

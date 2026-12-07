@@ -1,10 +1,21 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AlertCircle, CheckCircle2, LoaderCircle, Receipt, XCircle } from "lucide-react";
+import { AlertCircle, CheckCircle2, Clock, LoaderCircle, Receipt, XCircle } from "lucide-react";
+import { SiWhatsapp } from "react-icons/si";
 import { Link, useParams } from "react-router-dom";
 import { useToast } from "../components/Toast";
 import SignatureCanvas from "../components/SignatureCanvas";
 import { supabase } from "../lib/api";
-import { ensureApprovedProposalInvoice, fetchPublicProposal, isProposalToken, respondToProposal } from "../lib/proposal";
+import {
+  agencyWhatsappLink,
+  daysUntilExpiry,
+  effectiveProposalStatus,
+  ensureApprovedProposalInvoice,
+  fetchPublicProposal,
+  formatProposalDate,
+  isProposalToken,
+  ProposalExpiredError,
+  respondToProposal,
+} from "../lib/proposal";
 import type { Proposal } from "../lib/proposal";
 import { formatIDR } from "../lib/format";
 
@@ -83,7 +94,7 @@ export default function ClientProposal() {
     let current = true;
     setSignatureUrl(null);
     setSignatureError(null);
-    if (proposal?.status !== "APPROVED" || !proposal.client_signature_path) {
+    if ((proposal?.status !== "APPROVED" && proposal?.status !== "PAID") || !proposal.client_signature_path) {
       return () => {
         current = false;
       };
@@ -158,19 +169,35 @@ export default function ClientProposal() {
       showToast(answer === "APPROVED" ? "Proposal approved. Thank you!" : "Your response was sent.");
     } catch (responseError) {
       console.error("Failed to submit proposal response:", responseError);
+      if (responseError instanceof ProposalExpiredError) {
+        // The deadline passed while the page was open: switch to the expired view.
+        setProposal((current) => (current ? { ...current, status: "EXPIRED" } : current));
+        showToast("This proposal link has expired.", "error");
+        return;
+      }
       showToast(responseError instanceof Error ? responseError.message : "Your response could not be saved.", "error");
     } finally {
       setResponding(false);
     }
   };
 
-  const proposalStatus = proposal?.status;
+  const proposalStatus = proposal ? effectiveProposalStatus(proposal) : undefined;
   const canRespond = proposalStatus === "SENT";
+  const daysLeft = canRespond && proposal?.expires_at ? daysUntilExpiry(proposal.expires_at) : null;
   const selectedAddonTotal = (proposal?.addons ?? [])
     .filter((addon) => addon.is_required || selectedAddonIds.includes(addon.id))
     .reduce((sum, addon) => sum + Number(addon.price), 0);
   const currentTotal = proposal ? Number(proposal.base_price) + selectedAddonTotal : 0;
-  const isApproved = proposalStatus === "APPROVED";
+  const isApproved = proposalStatus === "APPROVED" || proposalStatus === "PAID";
+  const isPaid = proposalStatus === "PAID";
+  const whatsappHref = proposal
+    ? agencyWhatsappLink(
+        proposal.agency_whatsapp_number,
+        proposalStatus === "EXPIRED"
+          ? `Hi, the link for the proposal "${proposal.title}" has expired. Could you send me a new one?`
+          : `Hi, this is ${proposal.client_name} about the proposal "${proposal.title}".`
+      )
+    : null;
 
   return (
     <main className="min-h-screen bg-slate-100 px-4 py-8 sm:px-6 sm:py-12">
@@ -195,12 +222,42 @@ export default function ClientProposal() {
             <h1 className="mt-3 text-xl font-bold text-slate-900">Proposal unavailable</h1>
             <p className="mt-2 text-sm text-slate-600">{error ?? "This proposal could not be found."}</p>
           </div>
+        ) : proposalStatus === "EXPIRED" ? (
+          <div role="status" className="rounded-3xl bg-white p-8 text-center shadow-clay-card">
+            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-amber-50 text-amber-600 shadow-clay-chip">
+              <Clock className="h-7 w-7" aria-hidden />
+            </span>
+            <p className="mt-4 text-xs font-bold uppercase tracking-[0.16em] text-slate-400">{proposal.title}</p>
+            <h1 className="mt-2 text-xl font-extrabold tracking-tight text-slate-900">Proposal has been expired</h1>
+            <p className="mx-auto mt-2 max-w-sm text-sm text-slate-600">
+              This link is no longer open for review. Ask the agency to send you a new one.
+            </p>
+            {whatsappHref && (
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white shadow-clay-accent transition-all hover:-translate-y-0.5 hover:bg-emerald-700 active:shadow-clay-pressed"
+              >
+                <SiWhatsapp className="h-4 w-4" aria-hidden />
+                Contact the agency on WhatsApp
+              </a>
+            )}
+          </div>
         ) : (
           <article className="overflow-hidden rounded-3xl bg-white shadow-clay-card">
             <div className="border-b border-slate-100 bg-gradient-to-br from-blue-50 to-white px-6 py-8 sm:px-9">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-600">Project Proposal</p>
               <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">{proposal.title}</h1>
               <p className="mt-3 text-sm text-slate-600">Prepared for <span className="font-semibold text-slate-900">{proposal.client_name}</span>{proposal.client_company ? ` · ${proposal.client_company}` : ""}</p>
+              {daysLeft !== null && proposal.expires_at && (
+                <p className={`mt-4 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold shadow-clay-chip ${daysLeft <= 3 ? "bg-amber-50 text-amber-700" : "bg-white text-slate-600"}`}>
+                  <Clock className="h-3.5 w-3.5" aria-hidden />
+                  {daysLeft === 0
+                    ? `This proposal link expires today (${formatProposalDate(proposal.expires_at)})`
+                    : `This proposal link expires in ${daysLeft} day${daysLeft === 1 ? "" : "s"} (${formatProposalDate(proposal.expires_at)})`}
+                </p>
+              )}
             </div>
             <div className="space-y-8 px-6 py-7 sm:px-9">
               {proposal.project_summary && (
@@ -221,7 +278,7 @@ export default function ClientProposal() {
                     </div>
                   )}
                   {(proposal.addons ?? [])
-                    .filter((addon) => proposal.status !== "APPROVED" || addon.is_selected || addon.is_required)
+                    .filter((addon) => !isApproved || addon.is_selected || addon.is_required)
                     .map((addon) => (
                     <div key={addon.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4 p-4 text-sm sm:gap-6">
                       <div className="flex min-w-0 items-start gap-3">
@@ -328,8 +385,19 @@ export default function ClientProposal() {
                       <CheckCircle2 className="h-5 w-5" />
                     </span>
                     <div>
-                      <h2 className="font-bold text-emerald-900">Proposal approved</h2>
-                      <p className="mt-1 text-sm leading-5 text-emerald-800">Thank you, {proposal.client_name}. Your down-payment invoice is ready.</p>
+                      <h2 className="flex flex-wrap items-center gap-2 font-bold text-emerald-900">
+                        Proposal approved
+                        {isPaid && (
+                          <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-emerald-700 shadow-clay-chip">
+                            DP paid
+                          </span>
+                        )}
+                      </h2>
+                      <p className="mt-1 text-sm leading-5 text-emerald-800">
+                        {isPaid
+                          ? `Thank you, ${proposal.client_name}. Your down payment has been received.`
+                          : `Thank you, ${proposal.client_name}. Your down-payment invoice is ready.`}
+                      </p>
                     </div>
                   </div>
                   {proposal.client_signature_path && (
@@ -376,10 +444,21 @@ export default function ClientProposal() {
                       )}
                     </div>
                   )}
+                  {whatsappHref && (
+                    <a
+                      href={whatsappHref}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-semibold text-emerald-700 shadow-clay-btn transition-all hover:-translate-y-0.5 hover:text-emerald-800 active:shadow-clay-pressed"
+                    >
+                      <SiWhatsapp className="h-4 w-4" aria-hidden />
+                      Chat with the agency on WhatsApp
+                    </a>
+                  )}
                 </section>
               ) : (
                 <div className="flex items-center gap-2 rounded-2xl bg-slate-50 p-4 text-sm font-semibold shadow-clay-inset text-slate-700">
-                  {proposalStatus === "PAID" ? <CheckCircle2 className="h-5 w-5 text-emerald-600" /> : <AlertCircle className="h-5 w-5 text-slate-500" />}
+                  <AlertCircle className="h-5 w-5 text-slate-500" />
                   Proposal status: {proposalStatus}
                 </div>
               )}

@@ -35,7 +35,7 @@ type SortKey = "date" | "amount";
 type SortState = { key: SortKey; dir: "asc" | "desc" } | null;
 
 export default function Invoices() {
-  const { data, isLoading, upsertInvoice, updateSettings } = useInvoiceData();
+  const { data, isLoading, upsertInvoice, refreshInvoice, updateSettings } = useInvoiceData();
   const { showToast } = useToast();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -91,13 +91,10 @@ export default function Invoices() {
         return;
       }
 
-      upsertInvoice({
-        ...inv,
-        status: "PAID",
-        paidAt: inv.paidAt ?? new Date().toISOString(),
-        paymentReportedAt: inv.paymentReportedAt ?? new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      });
+      // The RPC already marked it PAID server-side; re-read it instead of writing it
+      // again (a paid invoice is locked, so a second write with browser timestamps
+      // would be rejected).
+      await refreshInvoice(inv.id);
       showToast(`${inv.number} verified and marked as PAID`);
     } catch (err) {
       console.error("verifyReportedPaymentAction failed", err);

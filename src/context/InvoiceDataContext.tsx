@@ -37,6 +37,7 @@ import {
   upsertBankAccountRow,
   upsertClientRow,
   upsertInvoiceRow,
+  fetchInvoiceRow,
 } from "../lib/api";
 import { useToast } from "../components/Toast";
 
@@ -85,6 +86,8 @@ interface InvoiceDataContextValue {
   upsertClient: (client: Client) => Promise<boolean>;
   deleteClient: (id: string) => Promise<void>;
   upsertInvoice: (invoice: Invoice) => Promise<boolean>;
+  /** Re-read one invoice from the database into local state (no write). */
+  refreshInvoice: (invoiceId: string) => Promise<void>;
   deleteInvoice: (id: string) => Promise<void>;
   upsertBankAccount: (account: BankAccount) => Promise<void>;
   deleteBankAccount: (id: string) => Promise<void>;
@@ -429,6 +432,16 @@ export function InvoiceDataProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const refreshInvoice = useCallback(async (invoiceId: string) => {
+    try {
+      const fresh = await fetchInvoiceRow(invoiceId);
+      if (!fresh) return;
+      setView((v) => (v ? { ...v, invoices: v.invoices.map((i) => (i.id === fresh.id ? fresh : i)) } : v));
+    } catch (err) {
+      failToast(err);
+    }
+  }, []);
+
   const deleteInvoice = useCallback(async (invoiceId: string) => {
     try {
       await deleteInvoiceRow(invoiceId);
@@ -531,6 +544,7 @@ export function InvoiceDataProvider({ children }: { children: ReactNode }) {
     upsertClient,
     deleteClient,
     upsertInvoice,
+    refreshInvoice,
     deleteInvoice,
     upsertBankAccount,
     deleteBankAccount,
