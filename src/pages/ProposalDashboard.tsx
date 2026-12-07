@@ -175,7 +175,7 @@ export default function ProposalDashboard() {
                       to={`/p/${proposal.token}`}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label={`Open public view for ${proposal.title}`}
+                      aria-label={`Open public view for ${proposal.title}`} data-tooltip="Open client view"
                       className="inline-flex items-center justify-center rounded-xl bg-white p-2.5 text-slate-600 shadow-clay-btn hover:text-slate-900 active:shadow-clay-pressed"
                     >
                       <ExternalLink className="h-4 w-4" />

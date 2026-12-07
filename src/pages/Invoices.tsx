@@ -8,6 +8,7 @@ import {
   ChevronRight,
   Copy,
   Download,
+  ExternalLink,
   FileText,
   Plus,
   Receipt,
@@ -545,6 +546,20 @@ export default function Invoices() {
                       <td className="px-5 py-3.5">
                         <span className="flex items-center gap-1.5">
                           <StatusBadge status={display} />
+                          {inv.status !== "DRAFT" && (
+                            <a
+                              href={`/i/${inv.id}`}
+                              target="_blank"
+                              rel="noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              onKeyDown={(e) => e.stopPropagation()}
+                              aria-label={`Open the public page for ${inv.number} in a new tab`}
+                              data-tooltip="Open public invoice"
+                              className="cursor-pointer rounded-md p-1.5 text-slate-400 transition-colors duration-200 hover:bg-blue-50 hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-500 active:scale-[0.9]"
+                            >
+                              <ExternalLink aria-hidden className="h-4 w-4" />
+                            </a>
+                          )}
                           <button
                             type="button"
                             onClick={(e) => {
@@ -552,7 +567,7 @@ export default function Invoices() {
                               duplicateInvoice(inv);
                             }}
                             aria-label={`Duplicate ${inv.number} as a new draft`}
-                            title="Duplicate as new draft"
+                            data-tooltip="Duplicate as new draft"
                             className="cursor-pointer rounded-md p-1.5 text-slate-400 transition-colors duration-200 hover:bg-blue-50 hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-500 active:scale-[0.9]"
                           >
                             <Copy aria-hidden className="h-4 w-4" />
@@ -566,15 +581,16 @@ export default function Invoices() {
                                   rel="noreferrer"
                                   onClick={(e) => e.stopPropagation()}
                                   aria-label={`Share ${inv.number} on WhatsApp`}
-                                  title="Share on WhatsApp"
+                                  data-tooltip="Share on WhatsApp"
                                   className="cursor-pointer rounded-md p-1.5 text-slate-400 transition-colors duration-200 hover:bg-emerald-50 hover:text-emerald-600 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-emerald-500 active:scale-[0.9]"
                                 >
                                   <SiWhatsapp aria-hidden className="h-4 w-4" />
                                 </a>
                               ) : (
                                 <span
-                                  aria-hidden
-                                  title="Add a phone number to this client to share on WhatsApp"
+                                  role="img"
+                                  aria-label="WhatsApp sharing unavailable: this client has no phone number"
+                                  data-tooltip="Add a phone number to this client to share on WhatsApp"
                                   className="cursor-not-allowed rounded-md p-1.5 text-slate-300"
                                 >
                                   <SiWhatsapp aria-hidden className="h-4 w-4" />
@@ -590,7 +606,7 @@ export default function Invoices() {
                                 setPendingReportedPaymentInvoice(inv);
                               }}
                               aria-label={`Verify reported payment for ${inv.number}`}
-                              title="Verify reported payment"
+                              data-tooltip="Verify reported payment"
                               className="cursor-pointer rounded-md p-1.5 text-violet-600 transition-colors duration-200 hover:bg-violet-50 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-violet-500 active:scale-[0.9]"
                             >
                               <CheckCircle2 aria-hidden className="h-4 w-4" />
@@ -604,7 +620,7 @@ export default function Invoices() {
                                   setPendingPaidInvoice(inv);
                                 }}
                                 aria-label={`Mark ${inv.number} as PAID`}
-                                title="Mark as PAID"
+                                data-tooltip="Mark as PAID"
                                 className="cursor-pointer rounded-md p-1.5 text-slate-400 transition-colors duration-200 hover:bg-emerald-50 hover:text-emerald-600 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-emerald-500 active:scale-[0.9]"
                               >
                                 <CheckCircle2 aria-hidden className="h-4 w-4" />

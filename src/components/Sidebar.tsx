@@ -40,6 +40,9 @@ function NavLinks({ items, onClose, collapsed }: { items: NavItem[]; onClose: ()
           to={to}
           end={end}
           onClick={onClose}
+          // Collapsed rail shows icons only, so name the item on hover.
+          data-tooltip={collapsed ? label : undefined}
+          data-tooltip-side="right"
           className={({ isActive }) =>
             `group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-all duration-300 ease-in-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
               collapsed ? "lg:justify-center lg:px-2" : ""} ${
@@ -153,7 +156,7 @@ export default function Sidebar({ open, collapsed, onClose, onToggle }: SidebarP
         </div>
         <button
           onClick={onClose}
-          aria-label="Close menu"
+          aria-label="Close menu" data-tooltip="Close menu"
           className="ml-auto rounded-md p-1.5 text-slate-400 transition-colors duration-200 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white lg:hidden"
         >
           <X className="h-5 w-5" />
@@ -162,7 +165,8 @@ export default function Sidebar({ open, collapsed, onClose, onToggle }: SidebarP
           type="button"
           onClick={onToggle}
           aria-label={collapsed ? "Show sidebar" : "Hide sidebar"}
-          title={collapsed ? "Show sidebar" : "Hide sidebar"}
+          data-tooltip={collapsed ? "Show sidebar" : "Hide sidebar"}
+          data-tooltip-side="right"
           className={`hidden rounded-md p-1.5 text-slate-400 transition-colors duration-200 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white lg:block ${collapsed ? "lg:absolute lg:left-1/2 lg:-translate-x-1/2" : "ml-auto"}`}
         >
           <PanelLeftOpen
@@ -229,7 +233,7 @@ export default function Sidebar({ open, collapsed, onClose, onToggle }: SidebarP
           <button
             onClick={() => void handleSignOut()}
             aria-label="Sign out"
-            title="Sign out"
+            data-tooltip="Sign out"
             className="cursor-pointer rounded-lg p-2 text-slate-400 transition-colors duration-200 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white active:scale-[0.92]"
           >
             <LogOut className="h-4 w-4" />

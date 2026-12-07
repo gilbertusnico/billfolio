@@ -376,7 +376,7 @@ export default function Settings() {
                   <button
                     type="button"
                     onClick={() => openEditBank(account)}
-                    aria-label={`Edit ${account.name}`}
+                    aria-label={`Edit ${account.name}`} data-tooltip="Edit bank account"
                     className="cursor-pointer rounded-lg p-2 text-slate-400 transition-colors duration-200 hover:bg-slate-100 hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-600 active:scale-[0.92]"
                   >
                     <Pencil className="h-4 w-4" />
@@ -384,7 +384,7 @@ export default function Settings() {
                   <button
                     type="button"
                     onClick={() => setDeletingBank(account)}
-                    aria-label={`Delete ${account.name}`}
+                    aria-label={`Delete ${account.name}`} data-tooltip="Delete bank account"
                     className="cursor-pointer rounded-lg p-2 text-slate-400 transition-colors duration-200 hover:bg-rose-50 hover:text-rose-600 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-rose-500 active:scale-[0.92]"
                   >
                     <Trash2 className="h-4 w-4" />

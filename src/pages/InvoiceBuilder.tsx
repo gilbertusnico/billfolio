@@ -954,7 +954,7 @@ export default function InvoiceBuilder() {
                     <button
                       type="button"
                       onClick={() => removeItem(item.id)}
-                      aria-label={`Remove item ${item.description || item.id}`}
+                      aria-label={`Remove item ${item.description || item.id}`} data-tooltip="Remove item"
                       className="cursor-pointer rounded-md p-1.5 text-slate-400 transition-colors duration-200 hover:bg-rose-50 hover:text-rose-600 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-rose-500 active:scale-[0.9]"
                     >
                       <Trash2 className="h-4 w-4" />
@@ -997,7 +997,7 @@ export default function InvoiceBuilder() {
                   <button
                     type="button"
                     onClick={() => removeItem(item.id)}
-                    aria-label={`Remove item ${item.description || item.id}`}
+                    aria-label={`Remove item ${item.description || item.id}`} data-tooltip="Remove item"
                     className="cursor-pointer rounded-md p-1.5 text-slate-400 transition-colors duration-200 hover:bg-rose-50 hover:text-rose-600 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-rose-500 active:scale-[0.9]"
                   >
                     <Trash2 className="h-4 w-4" />

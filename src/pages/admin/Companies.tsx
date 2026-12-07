@@ -223,7 +223,7 @@ export default function AdminCompaniesPage() {
                 {companyQuery && (
                   <button
                     type="button"
-                    aria-label="Clear company search"
+                    aria-label="Clear company search" data-tooltip="Clear search"
                     onClick={() => setCompanyQuery("")}
                     className="absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer rounded-full p-1 text-slate-400 transition-colors duration-150 hover:bg-slate-100 hover:text-slate-600"
                   >
@@ -283,7 +283,7 @@ export default function AdminCompaniesPage() {
                         <button
                           type="button"
                           onClick={() => setDeleting(c)}
-                          aria-label={`Delete ${c.companyName || "this company"}`}
+                          aria-label={`Delete ${c.companyName || "this company"}`} data-tooltip="Delete company"
                           className="cursor-pointer rounded-lg p-2 text-slate-400 transition-colors duration-200 hover:bg-rose-50 hover:text-rose-600 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-rose-500 active:scale-[0.92]"
                         >
                           <Trash2 className="h-4 w-4" />
@@ -376,7 +376,7 @@ export default function AdminCompaniesPage() {
           {userQuery && (
             <button
               type="button"
-              aria-label="Clear user search"
+              aria-label="Clear user search" data-tooltip="Clear search"
               onClick={() => setUserQuery("")}
               className="absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer rounded-full p-1 text-slate-400 transition-colors duration-150 hover:bg-slate-100 hover:text-slate-600"
             >

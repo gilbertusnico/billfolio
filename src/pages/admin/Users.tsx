@@ -250,7 +250,7 @@ export default function AdminUsersPage() {
                 {query && (
                   <button
                     type="button"
-                    aria-label="Clear user search"
+                    aria-label="Clear user search" data-tooltip="Clear search"
                     onClick={() => setQuery("")}
                     className="absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer rounded-full p-1 text-slate-400 transition-colors duration-150 hover:bg-slate-100 hover:text-slate-600"
                   >
@@ -290,7 +290,7 @@ export default function AdminUsersPage() {
                           <button
                             type="button"
                             onClick={() => openEdit(u)}
-                            aria-label={`Edit ${u.username}`}
+                            aria-label={`Edit ${u.username}`} data-tooltip="Edit user"
                             className="cursor-pointer rounded-lg p-2 text-slate-400 transition-colors duration-200 hover:bg-slate-100 hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-600 active:scale-[0.92]"
                           >
                             <Pencil className="h-4 w-4" />
@@ -298,7 +298,7 @@ export default function AdminUsersPage() {
                           <button
                             type="button"
                             onClick={() => setDeleting(u)}
-                            aria-label={`Delete ${u.username}`}
+                            aria-label={`Delete ${u.username}`} data-tooltip="Delete user"
                             className="cursor-pointer rounded-lg p-2 text-slate-400 transition-colors duration-200 hover:bg-rose-50 hover:text-rose-600 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-rose-500 active:scale-[0.92]"
                           >
                             <Trash2 className="h-4 w-4" />

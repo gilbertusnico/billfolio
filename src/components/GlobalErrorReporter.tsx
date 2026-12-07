@@ -82,7 +82,7 @@ export default function GlobalErrorReporter() {
               <button
                 type="button"
                 onClick={() => window.location.reload()}
-                title="Reload page"
+                data-tooltip="Reload page"
                 aria-label="Reload page"
                 className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-semibold text-blue-600 transition-all duration-150 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-600 active:scale-[0.95]"
               >
@@ -92,7 +92,7 @@ export default function GlobalErrorReporter() {
               <button
                 type="button"
                 onClick={() => setErrors((prev) => prev.filter((e) => e.id !== err.id))}
-                title="Dismiss"
+                data-tooltip="Dismiss"
                 aria-label="Dismiss error"
                 className="cursor-pointer rounded-lg p-1.5 text-slate-400 transition-all duration-150 hover:bg-slate-100 hover:text-slate-600 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-600 active:scale-[0.95]"
               >

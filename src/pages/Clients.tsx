@@ -101,7 +101,7 @@ export default function Clients() {
                   <button
                     type="button"
                     onClick={() => openEdit(client)}
-                    aria-label={`Edit ${client.name}`}
+                    aria-label={`Edit ${client.name}`} data-tooltip="Edit client"
                     className="cursor-pointer rounded-lg p-2 text-slate-400 transition-colors duration-200 hover:bg-slate-100 hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-600 active:scale-[0.92]"
                   >
                     <Pencil className="h-4 w-4" />
@@ -109,7 +109,7 @@ export default function Clients() {
                   <button
                     type="button"
                     onClick={() => setDeleting(client)}
-                    aria-label={`Delete ${client.name}`}
+                    aria-label={`Delete ${client.name}`} data-tooltip="Delete client"
                     className="cursor-pointer rounded-lg p-2 text-slate-400 transition-colors duration-200 hover:bg-rose-50 hover:text-rose-600 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-rose-500 active:scale-[0.92]"
                   >
                     <Trash2 className="h-4 w-4" />

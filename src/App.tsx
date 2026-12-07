@@ -4,6 +4,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-route
 import { AlertTriangle, LoaderCircle, RotateCcw } from "lucide-react";
 import { ToastProvider } from "./components/Toast";
 import GlobalErrorReporter from "./components/GlobalErrorReporter";
+import TooltipLayer from "./components/TooltipLayer";
 import { InvoiceDataProvider, useInvoiceData } from "./context/InvoiceDataContext";
 import Layout from "./components/Layout";
 import RequireAuth from "./guards/RequireAuth";
@@ -137,6 +138,7 @@ export default function App() {
           <InvoiceDataProvider>
             <AppRoutes />
             <GlobalErrorReporter />
+            <TooltipLayer />
           </InvoiceDataProvider>
         </ToastProvider>
       </AppErrorBoundary>

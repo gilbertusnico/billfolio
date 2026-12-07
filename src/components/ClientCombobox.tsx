@@ -87,7 +87,7 @@ export default function ClientCombobox({ clients, value, onChange, id }: ClientC
           <span className="flex shrink-0 items-center gap-0.5">
             <button
               type="button"
-              aria-label={`Clear selection ${selected.name}`}
+              aria-label={`Clear selection ${selected.name}`} data-tooltip="Clear client"
               onClick={(e) => {
                 e.stopPropagation();
                 onChange(null);
@@ -98,7 +98,7 @@ export default function ClientCombobox({ clients, value, onChange, id }: ClientC
             </button>
             <button
               type="button"
-              aria-label="Change client"
+              aria-label="Change client" data-tooltip="Change client"
               onClick={openList}
               className="cursor-pointer rounded-md p-1 text-slate-400 transition-colors duration-150 hover:bg-slate-100 hover:text-slate-600"
             >
