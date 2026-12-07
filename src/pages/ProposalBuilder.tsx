@@ -347,7 +347,7 @@ export default function ProposalBuilder() {
           </div>
           <div className="mt-4 space-y-3">
             {addons.map((addon, index) => (
-              <div key={index} className="grid gap-3 rounded-2xl bg-slate-50 p-4 shadow-clay-inset sm:grid-cols-2">
+              <div key={index} className="clay-well grid gap-3 rounded-2xl bg-slate-50 p-4 shadow-clay-inset sm:grid-cols-2">
                 <label>
                   <span className="label">Title</span>
                   <input className={inputClass} maxLength={150} value={addon.title} onChange={(event) => setAddons((rows) => rows.map((row, i) => i === index ? { ...row, title: event.target.value } : row))} />
@@ -397,7 +397,7 @@ export default function ProposalBuilder() {
           </div>
           <div className="mt-4 space-y-3">
             {milestones.map((milestone, index) => (
-              <div key={index} className="grid gap-3 rounded-2xl bg-slate-50 p-4 shadow-clay-inset sm:grid-cols-2">
+              <div key={index} className="clay-well grid gap-3 rounded-2xl bg-slate-50 p-4 shadow-clay-inset sm:grid-cols-2">
                 <label>
                   <span className="label">Milestone title</span>
                   <input className={inputClass} maxLength={150} value={milestone.title} onChange={(event) => setMilestones((rows) => rows.map((row, i) => i === index ? { ...row, title: event.target.value } : row))} />

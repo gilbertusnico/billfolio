@@ -17,7 +17,7 @@ import {
 import { SiWhatsapp } from "react-icons/si";
 import { useInvoiceData } from "../context/InvoiceDataContext";
 import { useToast } from "../components/Toast";
-import { formatDate, formatIDR, getDisplayStatus, getInvoiceState, isPaymentReported, toISODate } from "../lib/format";
+import { formatDate, formatIDR, getDisplayStatus, getInvoiceState, toISODate } from "../lib/format";
 import { buildInvoiceNumber, grandTotal, invoiceSubtotal, taxAmount } from "../lib/invoice";
 import { verifyReportedPayment } from "../lib/api";
 import { buildWhatsAppMessage, whatsAppShareUrl } from "../lib/phone";
@@ -41,10 +41,10 @@ export default function Invoices() {
   const [query, setQuery] = useState("");
   const [dateFrom, setDateFrom] = useState("");
   const [dateTo, setDateTo] = useState("");
-  const [statusTab, setStatusTab] = useState<InvoiceStatus | "ALL" | "PAYMENT REPORTED">(() => {
+  const [statusTab, setStatusTab] = useState<InvoiceStatus | "ALL" | "PAYMENT_REPORTED" | "OVERDUE">(() => {
     const status = searchParams.get("status");
     return status === "PAYMENT_REPORTED" || status === "PENDING" || status === "PAID" || status === "OVERDUE" || status === "ALL"
-      ? (status as InvoiceStatus | "ALL" | "PAYMENT REPORTED")
+      ? (status as InvoiceStatus | "ALL" | "PAYMENT_REPORTED" | "OVERDUE")
       : "ALL";
   });
   const [page, setPage] = useState(1);
@@ -56,7 +56,7 @@ export default function Invoices() {
     const status = searchParams.get("status");
     const nextStatus =
       status === "PAYMENT_REPORTED" || status === "PENDING" || status === "PAID" || status === "OVERDUE" || status === "ALL"
-        ? (status as InvoiceStatus | "ALL" | "PAYMENT REPORTED")
+        ? (status as InvoiceStatus | "ALL" | "PAYMENT_REPORTED" | "OVERDUE")
         : "ALL";
     setStatusTab(nextStatus);
   }, [searchParams]);
@@ -230,11 +230,14 @@ export default function Invoices() {
       dueDate: toISODate(due),
       items: inv.items.map((it) => ({ ...it, id: crypto.randomUUID() })),
       taxRate: inv.taxRate,
+      discount: inv.discount,
       bankAccountId: inv.bankAccountId,
       bankSnapshot: inv.bankSnapshot,
       notes: inv.notes,
       status: "DRAFT",
       paidAt: null,
+      paymentReportedAt: null,
+      shareLinkGeneratedAt: null,
       createdAt: nowIso,
       updatedAt: nowIso,
     };

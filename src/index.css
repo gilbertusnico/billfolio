@@ -89,6 +89,15 @@
   }
 }
 
+/* Inputs are slate-50 "pressed-in" fields; inside a slate-50 clay well they would
+   vanish into the background, so a well lifts its fields back to white. */
+@utility clay-well {
+  & .input,
+  & .clay-field {
+    background-color: var(--color-white);
+  }
+}
+
 @layer base {
   body {
     @apply bg-background text-foreground antialiased;

@@ -4,7 +4,7 @@ import { useInvoiceData } from "../context/InvoiceDataContext";
 import CompanyModal from "./CompanyModal";
 import type { CompanyInput } from "./CompanyModal";
 import { useToast } from "./Toast";
-import { friendlyError, ACCENT_COLOR } from "../lib/api";
+import { friendlyError, ACCENT_COLOR, DEFAULT_TEMPLATE } from "../lib/api";
 import type { Company } from "../types";
 
 function CompanyAvatar({ company, size = "md" }: { company: Company; size?: "md" | "sm" }) {
@@ -107,6 +107,8 @@ export default function CompanySwitcher({ onClose }: CompanySwitcherProps) {
       template: {
         invoiceTitleColor: ACCENT_COLOR,
         companyNameColor: "#0f172a",
+        showThankYouMessage: DEFAULT_TEMPLATE.showThankYouMessage,
+        thankYouMessage: DEFAULT_TEMPLATE.thankYouMessage,
         topBorder: { visible: false, color: ACCENT_COLOR, thickness: 4 },
         bottomBorder: { visible: false, color: ACCENT_COLOR, thickness: 4 },
         table: { headerStyle: "filled", headerColor: "#eff6ff", zebra: false },

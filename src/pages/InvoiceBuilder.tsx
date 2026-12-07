@@ -97,7 +97,7 @@ function ColorField({ label, hint, value, onChange, disabled = false }: ColorFie
     <div>
       <span className="label">{label}</span>
       <div
-        className={`focus-within:ring-blue-500/20 flex items-center gap-2.5 rounded-xl border border-slate-200/70 bg-slate-50 px-2.5 py-1.5 shadow-clay-inset focus-within:bg-white transition-colors duration-200 focus-within:border-blue-500 focus-within:ring-2 ${
+        className={`focus-within:ring-blue-500/20 clay-field flex items-center gap-2.5 rounded-xl border border-slate-200/70 bg-slate-50 px-2.5 py-1.5 shadow-clay-inset focus-within:bg-white transition-colors duration-200 focus-within:border-blue-500 focus-within:ring-2 ${
           disabled ? "opacity-50" : ""
         }`}
       >
@@ -153,7 +153,7 @@ function BorderRow({ label, border, onChange }: BorderRowProps) {
   };
 
   return (
-    <div className="rounded-2xl bg-slate-50 p-3 shadow-clay-inset">
+    <div className="clay-well rounded-2xl bg-slate-50 p-3 shadow-clay-inset">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <div className="flex min-w-0 items-center gap-3 sm:w-[220px]">
           <button
@@ -498,6 +498,10 @@ export default function InvoiceBuilder() {
       notes: notes.trim(),
       status,
       paidAt,
+      // Read-only here: only the payment RPCs write payment_reported_at (see
+      // upsertInvoiceRow). Carried over so the local copy keeps its badge.
+      paymentReportedAt: existing?.paymentReportedAt ?? null,
+      shareLinkGeneratedAt: existing?.shareLinkGeneratedAt ?? null,
       createdAt: existing?.createdAt ?? nowIso,
       updatedAt: nowIso,
     };
@@ -896,7 +900,7 @@ export default function InvoiceBuilder() {
             {items.map((item) => (
               <div
                 key={item.id}
-                className="animate-slide-up rounded-2xl bg-slate-50 p-3 shadow-clay-inset sm:grid sm:grid-cols-[minmax(0,1fr)_76px_minmax(96px,1fr)_minmax(100px,1fr)_32px] sm:items-center sm:gap-2 sm:rounded-none sm:bg-transparent sm:shadow-none sm:p-0"
+                className="animate-slide-up rounded-2xl bg-slate-50 p-3 shadow-clay-inset max-sm:clay-well sm:grid sm:grid-cols-[minmax(0,1fr)_76px_minmax(96px,1fr)_minmax(100px,1fr)_32px] sm:items-center sm:gap-2 sm:rounded-none sm:bg-transparent sm:shadow-none sm:p-0"
               >
                 {/* Mobile / narrow: stacked card */}
                 <div className="space-y-2.5 sm:hidden">
@@ -1186,7 +1190,7 @@ export default function InvoiceBuilder() {
                     />
                   </div>
 
-                  <div className="mt-4 rounded-2xl bg-slate-50 p-3 shadow-clay-inset">
+                  <div className="clay-well mt-4 rounded-2xl bg-slate-50 p-3 shadow-clay-inset">
                     <label className="flex cursor-pointer items-center gap-3">
                       <input
                         type="checkbox"
@@ -1271,7 +1275,7 @@ export default function InvoiceBuilder() {
                       />
                     </div>
 
-                    <div className="rounded-2xl bg-slate-50 p-3 shadow-clay-inset">
+                    <div className="clay-well rounded-2xl bg-slate-50 p-3 shadow-clay-inset">
                       <label className="flex cursor-pointer items-center gap-3">
                         <input
                           type="checkbox"

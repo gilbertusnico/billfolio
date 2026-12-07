@@ -11,13 +11,13 @@ import {
 } from "lucide-react";
 import { useInvoiceData } from "../context/InvoiceDataContext";
 import type { InvoiceStatus } from "../types";
-import { formatDate, formatIDR, getDisplayStatus, getInvoiceState, isPaymentReported } from "../lib/format";
+import { formatDate, formatIDR, getDisplayStatus, getInvoiceState } from "../lib/format";
 import { grandTotal } from "../lib/invoice";
 import StatusBadge from "../components/StatusBadge";
 import { Skeleton, SkeletonCards, SkeletonRows } from "../components/Skeleton";
 import { ButtonLink } from "../components/Button";
 
-type DashboardStatusFilter = "ALL" | InvoiceStatus | "OVERDUE" | "PAYMENT REPORTED";
+type DashboardStatusFilter = "ALL" | InvoiceStatus | "OVERDUE" | "PAYMENT_REPORTED";
 
 export default function Dashboard() {
   const { data, isLoading } = useInvoiceData();
@@ -46,7 +46,7 @@ export default function Dashboard() {
     if (dateFrom && inv.invoiceDate < dateFrom) return false;
     if (dateTo && inv.invoiceDate > dateTo) return false;
     const resolved = getInvoiceState(inv, now);
-    if (statusFilter === "PAYMENT REPORTED") {
+    if (statusFilter === "PAYMENT_REPORTED") {
       return resolved === "PAYMENT_REPORTED";
     }
     if (statusFilter !== "ALL" && resolved !== statusFilter) return false;
@@ -310,7 +310,7 @@ export default function Dashboard() {
                     <td className="px-5 py-3.5">
                       <span className="flex items-center gap-2">
                         <StatusBadge
-                          status={isPaymentReported(inv) ? "PAYMENT REPORTED" : getDisplayStatus(inv, now)}
+                          status={getDisplayStatus(inv, now)}
                         />
                       </span>
                     </td>

@@ -500,7 +500,9 @@ export async function upsertInvoiceRow(companyId: string, invoice: Invoice): Pro
         notes: invoice.notes,
         status: invoice.status,
         paid_at: invoice.paidAt,
-        payment_reported_at: invoice.paymentReportedAt,
+        // payment_reported_at is deliberately not written from the app: only the
+        // report_invoice_payment / verify_reported_payment RPCs set it. Sending the
+        // editor's copy could wipe a report the client made while the form was open.
         share_link_generated_at: invoice.shareLinkGeneratedAt,
         items: invoice.items,
         updated_at: invoice.updatedAt,
