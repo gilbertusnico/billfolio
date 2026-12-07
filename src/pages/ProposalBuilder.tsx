@@ -26,10 +26,10 @@ interface MilestoneDraft {
  * must fill in; saving is blocked while any placeholder is left.
  */
 const DEFAULT_MILESTONES: MilestoneDraft[] = [
-  { title: "Requirement Gathering", description: "Hasil: XXX. Minggu 1–2." },
-  { title: "Development", description: "Hasil: XX. Minggu 3–4." },
-  { title: "UAT", description: "Hasil: XXX. Minggu 5–7." },
-  { title: "Deployment", description: "Hasil: XX. Minggu 8." },
+  { title: "Requirement Gathering", description: "Deliverable: XXX. Week 1–2." },
+  { title: "Development", description: "Deliverable: XX. Week 3–4." },
+  { title: "UAT", description: "Deliverable: XXX. Week 5–7." },
+  { title: "Deployment", description: "Deliverable: XX. Week 8." },
 ];
 const MILESTONE_PLACEHOLDER = /\bX{2,}\b/;
 
