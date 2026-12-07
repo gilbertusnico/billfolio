@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { ArrowLeft, LoaderCircle, Plus, Trash2 } from "lucide-react";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -45,6 +45,12 @@ export default function ProposalBuilder() {
   const navigate = useNavigate();
   const [loadingProposal, setLoadingProposal] = useState(Boolean(proposalId));
   const [saving, setSaving] = useState(false);
+  // `saving` only updates on the next render, so a second click or Enter that lands
+  // before it re-renders would still submit. This ref locks synchronously (PB-16).
+  const savingRef = useRef(false);
+  // One proposal id per form session: a repeated create reuses it, so the database
+  // rejects the duplicate instead of storing a second proposal.
+  const draftIdRef = useRef<string>(crypto.randomUUID());
   const [editUnavailable, setEditUnavailable] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [clientId, setClientId] = useState<string | null>(null);
@@ -139,6 +145,7 @@ export default function ProposalBuilder() {
 
   const saveProposal = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (savingRef.current) return;
     setFormError(null);
     const price = parsePriceInput(basePrice);
     const dp = Number(dpPercentage);
@@ -186,9 +193,11 @@ export default function ProposalBuilder() {
       return;
     }
 
+    savingRef.current = true;
     setSaving(true);
     try {
       const input = {
+        id: draftIdRef.current,
         agencyId: user.id,
         workspaceId: activeCompanyId,
         clientId: clientId,
@@ -227,6 +236,7 @@ export default function ProposalBuilder() {
       console.error("Failed to create proposal:", error);
       setFormError(error instanceof Error ? error.message : "Proposal could not be saved.");
     } finally {
+      savingRef.current = false;
       setSaving(false);
     }
   };

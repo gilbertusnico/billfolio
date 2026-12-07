@@ -51,6 +51,12 @@ export interface Proposal {
 }
 
 export interface NewProposal {
+  /**
+   * Client-generated proposal id, created once per form. Sending the same id twice
+   * (double submit, retry after a lost response) hits the primary key instead of
+   * creating a duplicate proposal (PB-16).
+   */
+  id?: string;
   agencyId: string;
   workspaceId: string;
   clientId: string;
@@ -183,6 +189,7 @@ export async function createProposal(input: NewProposal): Promise<Proposal> {
   const { data, error } = await supabase
     .from("proposals")
     .insert({
+      ...(input.id ? { id: input.id } : {}),
       agency_id: input.agencyId,
       company_id: input.workspaceId,
       client_id: input.clientId,
@@ -205,7 +212,20 @@ export async function createProposal(input: NewProposal): Promise<Proposal> {
     })
     .select("*")
     .single();
-  if (error) throw error;
+  if (error) {
+    // Same idempotency key already stored: an earlier submit of this form won.
+    // Return that proposal instead of failing or inserting a second one.
+    if (input.id && (error as { code?: string }).code === "23505" && /proposals_pkey/.test(error.message)) {
+      const { data: existing, error: existingError } = await supabase
+        .from("proposals")
+        .select("*")
+        .eq("id", input.id)
+        .eq("agency_id", input.agencyId)
+        .maybeSingle();
+      if (!existingError && existing) return existing as Proposal;
+    }
+    throw error;
+  }
 
   const proposal = data as Proposal;
   try {
