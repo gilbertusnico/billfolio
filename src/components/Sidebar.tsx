@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { Building2, FileText, LayoutDashboard, LogOut, PanelLeftClose, PanelLeftOpen, Receipt, Settings, Users, X, ClipboardList } from "lucide-react";
 import CompanySwitcher from "./CompanySwitcher";
@@ -77,10 +77,24 @@ function NavLinks({ items, onClose, collapsed }: { items: NavItem[]; onClose: ()
   );
 }
 
+/** True at the `lg` breakpoint and up, where the sidebar is always on screen. */
+function useIsDesktop(): boolean {
+  const query = "(min-width: 1024px)";
+  const [isDesktop, setIsDesktop] = useState(() => window.matchMedia(query).matches);
+  useEffect(() => {
+    const media = window.matchMedia(query);
+    const onChange = () => setIsDesktop(media.matches);
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, []);
+  return isDesktop;
+}
+
 export default function Sidebar({ open, collapsed, onClose, onToggle }: SidebarProps) {
   const { isSuperAdmin, userProfile, signOut } = useInvoiceData();
   const navigate = useNavigate();
   const asideRef = useRef<HTMLElement>(null);
+  const isDesktop = useIsDesktop();
 
   // Close on Escape.
   useEffect(() => {
@@ -129,7 +143,9 @@ export default function Sidebar({ open, collapsed, onClose, onToggle }: SidebarP
     <aside
       ref={asideRef}
       aria-label="Main navigation"
-      aria-hidden={!open && !collapsed}
+      // Hidden from assistive tech only when it is the closed mobile drawer. On
+      // desktop it is always visible, expanded or collapsed.
+      aria-hidden={!isDesktop && !open}
       className={`fixed inset-y-0 left-0 z-50 flex flex-col bg-slate-950 text-slate-100 shadow-2xl transition-[width,transform] duration-300 ease-in-out print:hidden ${
         collapsed ? "lg:w-20" : "lg:w-72"
       } ${

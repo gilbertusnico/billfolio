@@ -11,6 +11,7 @@
 --   * A PAID invoice is final: its status, amounts, items, client and bank can no
 --     longer change, and it cannot be deleted. Notes and the share-link marker can.
 --     FK cascades (deleting a client, bank account or company) are still allowed.
+--   * The public invoice payload includes payment_reported_at.
 
 BEGIN;
 
@@ -544,6 +545,65 @@ CREATE TRIGGER invoices_lock_paid
   FOR EACH ROW
   EXECUTE FUNCTION public.lock_paid_invoice();
 
+-- ---------------------------------------------------------------------------
+-- 8. get_public_invoice also returns payment_reported_at
+--    Without it the public page forgot a reported transfer on reload and offered
+--    "Report a bank transfer" again. Identical to the live definition otherwise.
+-- ---------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION public.get_public_invoice(p_invoice_id uuid)
+RETURNS jsonb
+LANGUAGE plpgsql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+  v_out jsonb;
+BEGIN
+  SELECT jsonb_build_object(
+    'invoice', jsonb_build_object(
+      'id', i.id,
+      'number', i.number,
+      'client_id', i.client_id,
+      'client_snapshot', i.client_snapshot,
+      'project_name', coalesce(i.project_name, ''),
+      'invoice_date', i.invoice_date,
+      'due_date', i.due_date,
+      'tax_rate', i.tax_rate,
+      'discount', i.discount,
+      'subtotal', i.subtotal,
+      'tax_amount', i.tax_amount,
+      'grand_total', i.grand_total,
+      'paid_at', i.paid_at,
+      'payment_reported_at', i.payment_reported_at,
+      'bank_account_id', i.bank_account_id,
+      'bank_snapshot', i.bank_snapshot,
+      'notes', coalesce(i.notes, ''),
+      'status', i.status,
+      'items', i.items,
+      'created_at', i.created_at,
+      'updated_at', i.updated_at
+    ),
+    'company', jsonb_build_object(
+      'id', c.id,
+      'name', c.name,
+      'email', coalesce(c.email, ''),
+      'address', coalesce(c.address, ''),
+      'logo_url', coalesce(c.logo_url, ''),
+      'currency', coalesce(c.currency, 'USD'),
+      'styling', coalesce(c.styling, '{}'::jsonb)
+    )
+  )
+  INTO v_out
+  FROM public.invoices AS i
+  JOIN public.companies AS c ON c.id = i.company_id
+  WHERE i.id = p_invoice_id
+    AND c.deleted_at IS NULL;
+
+  RETURN v_out;
+END;
+$$;
+
 COMMIT;
 
 -- ---------------------------------------------------------------------------
@@ -557,7 +617,7 @@ COMMIT;
 --   DROP FUNCTION IF EXISTS public.track_proposal_expiry();
 --   UPDATE public.proposals SET status = 'APPROVED' WHERE status = 'PAID';
 --   UPDATE public.proposals SET status = 'SENT' WHERE status = 'EXPIRED';
---   re-run get_public_proposal (0030), respond_to_proposal (0031),
+--   re-run get_public_invoice (0027), get_public_proposal (0030), respond_to_proposal (0031),
 --   update_proposal (0028), can_read_approved_proposal_signature (0027) and
 --   can_upload_proposal_signature (0022);
 --   ALTER TABLE public.proposals DROP CONSTRAINT IF EXISTS proposals_validity_days_range,
