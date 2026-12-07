@@ -21,6 +21,18 @@ interface MilestoneDraft {
   description: string;
 }
 
+/**
+ * Starting roadmap for a new proposal. "XXX" marks the deliverables the agency
+ * must fill in; saving is blocked while any placeholder is left.
+ */
+const DEFAULT_MILESTONES: MilestoneDraft[] = [
+  { title: "Requirement Gathering", description: "Hasil: XXX. Minggu 1–2." },
+  { title: "Development", description: "Hasil: XX. Minggu 3–4." },
+  { title: "UAT", description: "Hasil: XXX. Minggu 5–7." },
+  { title: "Deployment", description: "Hasil: XX. Minggu 8." },
+];
+const MILESTONE_PLACEHOLDER = /\bX{2,}\b/;
+
 const inputClass = "input";
 
 function formatPriceInput(value: string): string {
@@ -66,7 +78,10 @@ export default function ProposalBuilder() {
   const [loadedStatus, setLoadedStatus] = useState<ProposalStatus | null>(null);
   const [paymentBankId, setPaymentBankId] = useState("");
   const [addons, setAddons] = useState<AddonDraft[]>([]);
-  const [milestones, setMilestones] = useState<MilestoneDraft[]>([]);
+  // New proposals start from the default roadmap; editing loads the saved one.
+  const [milestones, setMilestones] = useState<MilestoneDraft[]>(() =>
+    proposalId ? [] : DEFAULT_MILESTONES.map((milestone) => ({ ...milestone }))
+  );
   const agencyWhatsappNumber =
     typeof user?.user_metadata?.agency_whatsapp_number === "string"
       ? user.user_metadata.agency_whatsapp_number
@@ -165,6 +180,10 @@ export default function ProposalBuilder() {
     }
     if (!clientId || !clientName.trim()) {
       setFormError("Select a client from your Clients list.");
+      return;
+    }
+    if (milestones.some((m) => MILESTONE_PLACEHOLDER.test(m.title) || MILESTONE_PLACEHOLDER.test(m.description))) {
+      setFormError("Replace the XXX placeholders in Milestones with the actual deliverables before saving.");
       return;
     }
     if (!title.trim()) {
