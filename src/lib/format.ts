@@ -50,6 +50,8 @@ export function getInvoiceBadgeLabel(state: InvoiceViewState | string): string {
       return "Draft";
     case "FAILED":
       return "Failed";
+    case "VOID":
+      return "Void";
     default:
       return "Pending";
   }

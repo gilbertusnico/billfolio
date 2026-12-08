@@ -25,6 +25,7 @@ import {
   deleteClientRow,
   deleteCompanyRow,
   deleteInvoiceRow,
+  voidInvoiceRow,
   ensureProfile,
   fetchUserCompanies,
   fetchUserProfile,
@@ -88,7 +89,10 @@ interface InvoiceDataContextValue {
   upsertInvoice: (invoice: Invoice) => Promise<boolean>;
   /** Re-read one invoice from the database into local state (no write). */
   refreshInvoice: (invoiceId: string) => Promise<void>;
-  deleteInvoice: (id: string) => Promise<void>;
+  /** Deletes a draft invoice; resolves false (after a toast) when the database refuses. */
+  deleteInvoice: (id: string) => Promise<boolean>;
+  /** Voids an issued, unpaid invoice and reloads it; resolves false on refusal. */
+  voidInvoice: (id: string) => Promise<boolean>;
   upsertBankAccount: (account: BankAccount) => Promise<void>;
   deleteBankAccount: (id: string) => Promise<void>;
   updateProfile: (profile: Profile) => Promise<void>;
@@ -442,14 +446,30 @@ export function InvoiceDataProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const deleteInvoice = useCallback(async (invoiceId: string) => {
+  const deleteInvoice = useCallback(async (invoiceId: string): Promise<boolean> => {
     try {
       await deleteInvoiceRow(invoiceId);
       setView((v) => (v ? { ...v, invoices: v.invoices.filter((i) => i.id !== invoiceId) } : v));
+      return true;
     } catch (err) {
       failToast(err);
+      return false;
     }
   }, []);
+
+  const voidInvoice = useCallback(
+    async (invoiceId: string): Promise<boolean> => {
+      try {
+        await voidInvoiceRow(invoiceId);
+        await refreshInvoice(invoiceId);
+        return true;
+      } catch (err) {
+        failToast(err);
+        return false;
+      }
+    },
+    [refreshInvoice]
+  );
 
   const upsertBankAccount = useCallback(async (account: BankAccount) => {
     const companyId = activeCompanyIdRef.current;
@@ -546,6 +566,7 @@ export function InvoiceDataProvider({ children }: { children: ReactNode }) {
     upsertInvoice,
     refreshInvoice,
     deleteInvoice,
+    voidInvoice,
     upsertBankAccount,
     deleteBankAccount,
     updateProfile,

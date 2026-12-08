@@ -238,6 +238,8 @@ type InvoiceRow = {
   paid_at: string | null;
   payment_reported_at: string | null;
   share_link_generated_at: string | null;
+  voided_at?: string | null;
+  proposal_id?: string | null;
   items: unknown;
   created_at: string;
   updated_at: string;
@@ -265,6 +267,8 @@ function mapInvoice(row: InvoiceRow): Invoice {
     paidAt: row.paid_at ?? null,
     paymentReportedAt: row.payment_reported_at ?? null,
     shareLinkGeneratedAt: row.share_link_generated_at ?? null,
+    voidedAt: row.voided_at ?? null,
+    proposalId: row.proposal_id ?? null,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
@@ -484,6 +488,13 @@ export async function fetchInvoiceRow(invoiceId: string): Promise<Invoice | null
   const { data, error } = await supabase.from("invoices").select("*").eq("id", invoiceId).maybeSingle();
   if (error) throw unwrap(error, "We couldn't reload the invoice.");
   return data ? mapInvoice(data as unknown as InvoiceRow) : null;
+}
+
+/** Voids an issued, unpaid invoice. The database enforces who can and which invoices qualify. */
+export async function voidInvoiceRow(invoiceId: string): Promise<void> {
+  const { data, error } = await supabase.rpc("void_invoice", { p_invoice_id: invoiceId });
+  if (error) throw unwrap(error, "We couldn't void that invoice.");
+  if (!data) throw new Error("That invoice could not be found.");
 }
 
 export async function upsertInvoiceRow(companyId: string, invoice: Invoice): Promise<void> {

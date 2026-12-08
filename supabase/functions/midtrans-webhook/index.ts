@@ -100,14 +100,14 @@ Deno.serve(async (request) => {
     status: nextStatus,
     paid_at: nextStatus === "PAID" ? new Date().toISOString() : null,
   };
-  // A paid invoice is final (migration 0032 locks it in the database). Skip it, so a
-  // late "expire"/"cancel" notification for another payment attempt is ignored
+  // Paid and voided invoices are final (locked in the database by 0032 and 0033).
+  // Skip them, so a late notification for another payment attempt is ignored
   // instead of failing and making Midtrans retry.
   const { error } = await supabase
     .from("invoices")
     .update(update)
     .eq("id", invoiceId)
-    .neq("status", "PAID");
+    .not("status", "in", "(PAID,VOID)");
   if (error) {
     console.error("Invoice update failed", error);
     return json({ error: "Invoice update failed." }, 500);

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { CheckCircle2, Clock3, FileQuestion, LoaderCircle, Printer, TriangleAlert } from "lucide-react";
+import { Ban, CheckCircle2, Clock3, FileQuestion, LoaderCircle, Printer, TriangleAlert } from "lucide-react";
 import { sanitizeStyling, supabase } from "../lib/api";
 import { getDisplayStatus } from "../lib/format";
 import { loadMidtransSnap } from "../lib/midtrans";
@@ -40,6 +40,7 @@ interface RawInvoice {
   status: InvoiceStatus;
   paid_at: string | null;
   payment_reported_at: string | null;
+  voided_at?: string | null;
   items: InvoiceItem[];
   created_at: string;
   updated_at: string;
@@ -87,6 +88,8 @@ function toInvoice(raw: RawInvoice): Invoice {
     paidAt: raw.paid_at ?? null,
     paymentReportedAt: raw.payment_reported_at ?? null,
     shareLinkGeneratedAt: null,
+    voidedAt: raw.voided_at ?? null,
+    proposalId: null,
     createdAt: raw.created_at,
     updatedAt: raw.updated_at,
   };
@@ -287,6 +290,21 @@ export default function PublicInvoice() {
       </header>
 
       <main className="mx-auto w-full max-w-3xl px-3 py-6 sm:px-6 sm:py-8 print:max-w-none print:p-0">
+        {displayStatus === "VOID" && (
+          <div
+            role="status"
+            className="mb-4 flex items-start gap-3 rounded-2xl bg-white px-4 py-3 text-sm text-slate-600 shadow-clay-card print:hidden"
+          >
+            <Ban className="mt-0.5 h-5 w-5 shrink-0 text-rose-500" aria-hidden />
+            <span>
+              <strong className="block text-slate-900">This invoice has been cancelled</strong>
+              {invoice.voidedAt
+                ? `It was voided on ${new Date(invoice.voidedAt).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })}. `
+                : ""}
+              No payment is due. Contact the sender if you have questions.
+            </span>
+          </div>
+        )}
         <InvoicePreview
           number={invoice.number}
           invoiceDate={invoice.invoiceDate}
@@ -322,6 +340,11 @@ export default function PublicInvoice() {
             <span className="inline-flex cursor-default items-center justify-center gap-2 rounded-xl bg-emerald-100 px-5 py-3 text-sm font-bold text-emerald-700 shadow-clay-chip">
               <CheckCircle2 className="h-4 w-4" />
               PAID
+            </span>
+          ) : displayStatus === "VOID" ? (
+            <span className="inline-flex cursor-default items-center justify-center gap-2 rounded-xl bg-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 shadow-clay-inset">
+              <Ban className="h-4 w-4" aria-hidden />
+              Cancelled
             </span>
           ) : displayStatus === "PAYMENT_REPORTED" ? (
             <span

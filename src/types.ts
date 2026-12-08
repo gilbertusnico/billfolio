@@ -39,7 +39,7 @@ export interface BankSnapshot {
   holder: string;
 }
 
-export type InvoiceStatus = "DRAFT" | "PENDING" | "PAID" | "FAILED";
+export type InvoiceStatus = "DRAFT" | "PENDING" | "PAID" | "FAILED" | "VOID";
 
 export interface InvoiceItem {
   id: string;
@@ -69,6 +69,10 @@ export interface Invoice {
   paidAt: string | null;
   paymentReportedAt: string | null;
   shareLinkGeneratedAt: string | null;
+  /** Set by the database when an issued invoice is voided (migration 0033). */
+  voidedAt: string | null;
+  /** The proposal this is the down-payment invoice of; such invoices can't be deleted or voided. */
+  proposalId: string | null;
   createdAt: string;
   updatedAt: string;
 }

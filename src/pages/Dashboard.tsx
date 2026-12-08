@@ -216,6 +216,7 @@ export default function Dashboard() {
               <option value="OVERDUE">Overdue</option>
               <option value="PAYMENT_REPORTED">Payment reported</option>
               <option value="PAID">Paid</option>
+              <option value="VOID">Void</option>
             </select>
           </div>
           {filtersActive && (

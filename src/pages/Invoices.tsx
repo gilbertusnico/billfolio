@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import {
   ArrowDown,
   ArrowUp,
+  Ban,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
@@ -13,6 +14,7 @@ import {
   Plus,
   Receipt,
   Search,
+  Trash2,
   X,
 } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
@@ -35,7 +37,7 @@ type SortKey = "date" | "amount";
 type SortState = { key: SortKey; dir: "asc" | "desc" } | null;
 
 export default function Invoices() {
-  const { data, isLoading, upsertInvoice, refreshInvoice, updateSettings } = useInvoiceData();
+  const { data, isLoading, upsertInvoice, refreshInvoice, deleteInvoice, voidInvoice, updateSettings } = useInvoiceData();
   const { showToast } = useToast();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -44,19 +46,21 @@ export default function Invoices() {
   const [dateTo, setDateTo] = useState("");
   const [statusTab, setStatusTab] = useState<InvoiceStatus | "ALL" | "PAYMENT_REPORTED" | "OVERDUE">(() => {
     const status = searchParams.get("status");
-    return status === "PAYMENT_REPORTED" || status === "PENDING" || status === "PAID" || status === "OVERDUE" || status === "ALL"
+    return status === "PAYMENT_REPORTED" || status === "PENDING" || status === "PAID" || status === "OVERDUE" || status === "VOID" || status === "ALL"
       ? (status as InvoiceStatus | "ALL" | "PAYMENT_REPORTED" | "OVERDUE")
       : "ALL";
   });
   const [page, setPage] = useState(1);
   const [pendingPaidInvoice, setPendingPaidInvoice] = useState<Invoice | null>(null);
   const [pendingReportedPaymentInvoice, setPendingReportedPaymentInvoice] = useState<Invoice | null>(null);
+  const [pendingDeleteInvoice, setPendingDeleteInvoice] = useState<Invoice | null>(null);
+  const [pendingVoidInvoice, setPendingVoidInvoice] = useState<Invoice | null>(null);
   const [sort, setSort] = useState<SortState>(null);
 
   useEffect(() => {
     const status = searchParams.get("status");
     const nextStatus =
-      status === "PAYMENT_REPORTED" || status === "PENDING" || status === "PAID" || status === "OVERDUE" || status === "ALL"
+      status === "PAYMENT_REPORTED" || status === "PENDING" || status === "PAID" || status === "OVERDUE" || status === "VOID" || status === "ALL"
         ? (status as InvoiceStatus | "ALL" | "PAYMENT_REPORTED" | "OVERDUE")
         : "ALL";
     setStatusTab(nextStatus);
@@ -81,6 +85,21 @@ export default function Invoices() {
     });
     showToast(`${inv.number} marked as PAID`);
     setPendingPaidInvoice(null);
+  };
+
+  // Mirrors the database rules (migration 0033); the database has the final say.
+  const canDeleteInvoice = (inv: Invoice) => inv.status === "DRAFT" && !inv.proposalId;
+  const canVoidInvoice = (inv: Invoice) =>
+    (inv.status === "PENDING" || inv.status === "FAILED") && !inv.paymentReportedAt && !inv.proposalId;
+
+  const deleteDraftAction = async (inv: Invoice) => {
+    setPendingDeleteInvoice(null);
+    if (await deleteInvoice(inv.id)) showToast(`${inv.number} deleted`);
+  };
+
+  const voidInvoiceAction = async (inv: Invoice) => {
+    setPendingVoidInvoice(null);
+    if (await voidInvoice(inv.id)) showToast(`${inv.number} voided`);
   };
 
   const verifyReportedPaymentAction = async (inv: Invoice) => {
@@ -236,6 +255,8 @@ export default function Invoices() {
       paidAt: null,
       paymentReportedAt: null,
       shareLinkGeneratedAt: null,
+      voidedAt: null,
+      proposalId: null,
       createdAt: nowIso,
       updatedAt: nowIso,
     };
@@ -357,7 +378,7 @@ export default function Invoices() {
         aria-label="Filter invoices by status"
         className="flex flex-wrap items-center gap-1.5"
       >
-        {(["ALL", "PENDING", "PAID", "OVERDUE", "PAYMENT_REPORTED"] as const).map((tab) => {
+        {(["ALL", "PENDING", "PAID", "OVERDUE", "PAYMENT_REPORTED", "VOID"] as const).map((tab) => {
           const active = statusTab === tab;
           const label =
             tab === "PAYMENT_REPORTED" ? "Payment reported" : tab === "ALL" ? "All" : tab;
@@ -624,6 +645,36 @@ export default function Invoices() {
                               </button>
                             )
                           )}
+                          {canDeleteInvoice(inv) && (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setPendingDeleteInvoice(inv);
+                              }}
+                              onKeyDown={(e) => e.stopPropagation()}
+                              aria-label={`Delete draft ${inv.number}`}
+                              data-tooltip="Delete draft"
+                              className="cursor-pointer rounded-md p-1.5 text-slate-400 transition-colors duration-200 hover:bg-rose-50 hover:text-rose-600 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-rose-500 active:scale-[0.9]"
+                            >
+                              <Trash2 aria-hidden className="h-4 w-4" />
+                            </button>
+                          )}
+                          {canVoidInvoice(inv) && (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setPendingVoidInvoice(inv);
+                              }}
+                              onKeyDown={(e) => e.stopPropagation()}
+                              aria-label={`Void ${inv.number}`}
+                              data-tooltip="Void invoice"
+                              className="cursor-pointer rounded-md p-1.5 text-slate-400 transition-colors duration-200 hover:bg-rose-50 hover:text-rose-600 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-rose-500 active:scale-[0.9]"
+                            >
+                              <Ban aria-hidden className="h-4 w-4" />
+                            </button>
+                          )}
                         </span>
                       </td>
                     </tr>
@@ -694,6 +745,41 @@ export default function Invoices() {
           if (pendingReportedPaymentInvoice) void verifyReportedPaymentAction(pendingReportedPaymentInvoice);
         }}
         onCancel={() => setPendingReportedPaymentInvoice(null)}
+      />
+
+      <ConfirmDialog
+        open={pendingDeleteInvoice !== null}
+        title="Delete this draft?"
+        message={
+          <>
+            <strong>{pendingDeleteInvoice?.number}</strong> will be removed permanently. Its number
+            will not be reused, so the sequence will skip it.
+          </>
+        }
+        confirmLabel="Delete draft"
+        confirmVariant="danger"
+        onConfirm={() => {
+          if (pendingDeleteInvoice) void deleteDraftAction(pendingDeleteInvoice);
+        }}
+        onCancel={() => setPendingDeleteInvoice(null)}
+      />
+
+      <ConfirmDialog
+        open={pendingVoidInvoice !== null}
+        title="Void this invoice?"
+        message={
+          <>
+            <strong>{pendingVoidInvoice?.number}</strong> will be marked as void and can no longer be
+            edited or paid. It stays in your records, and anyone with its link will see that it was
+            cancelled. This cannot be undone.
+          </>
+        }
+        confirmLabel="Void invoice"
+        confirmVariant="danger"
+        onConfirm={() => {
+          if (pendingVoidInvoice) void voidInvoiceAction(pendingVoidInvoice);
+        }}
+        onCancel={() => setPendingVoidInvoice(null)}
       />
     </div>
   );

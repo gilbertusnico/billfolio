@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useOutletContext, useParams } from "react-router-dom";
 import {
+  Ban,
   CheckCircle2,
   ChevronDown,
   CircleAlert,
@@ -266,8 +267,9 @@ export default function InvoiceBuilder() {
   const { id } = useParams();
   const { showLivePreview } = useOutletContext<{ showLivePreview: boolean }>();
   const isNew = !id;
-  const { data, isLoading, upsertInvoice, updateSettings, updateTemplate, upsertClient } =
+  const { data, isLoading, upsertInvoice, updateSettings, updateTemplate, upsertClient, deleteInvoice, voidInvoice } =
     useInvoiceData();
+  const [confirmAction, setConfirmAction] = useState<"delete" | "void" | null>(null);
   const { showToast } = useToast();
   const navigate = useNavigate();
 
@@ -299,6 +301,15 @@ export default function InvoiceBuilder() {
   const existingInvoice = id ? data.invoices.find((invoice) => invoice.id === id) : undefined;
   const isPaidInvoiceLocked =
     status === "PAID" && Boolean(existingInvoice && (existingInvoice.status === "PAID" || !!existingInvoice.paidAt));
+  // A voided invoice is final, like a paid one (migration 0033).
+  const isVoided = existingInvoice?.status === "VOID";
+  const isLocked = isPaidInvoiceLocked || isVoided;
+  // Mirror the database rules; it has the final say.
+  const canDeleteDraft = existingInvoice?.status === "DRAFT" && !existingInvoice.proposalId;
+  const canVoid =
+    (existingInvoice?.status === "PENDING" || existingInvoice?.status === "FAILED") &&
+    !existingInvoice.paymentReportedAt &&
+    !existingInvoice.proposalId;
 
   // Public share-link state — populated by "Generate & Share Link".
   const shareRef = useRef<HTMLDivElement | null>(null);
@@ -502,6 +513,8 @@ export default function InvoiceBuilder() {
       // upsertInvoiceRow). Carried over so the local copy keeps its badge.
       paymentReportedAt: existing?.paymentReportedAt ?? null,
       shareLinkGeneratedAt: existing?.shareLinkGeneratedAt ?? null,
+      voidedAt: existing?.voidedAt ?? null,
+      proposalId: existing?.proposalId ?? null,
       createdAt: existing?.createdAt ?? nowIso,
       updatedAt: nowIso,
     };
@@ -723,7 +736,7 @@ export default function InvoiceBuilder() {
         className={`min-w-0 space-y-5 pb-5 ${showLivePreview ? "" : "mx-auto w-full max-w-4xl"}`}
         aria-label="Invoice form"
       >
-        <fieldset disabled={isPaidInvoiceLocked} className="contents">
+        <fieldset disabled={isLocked} className="contents">
           <section className="rounded-3xl bg-blue-50 p-6 shadow-clay-card mb-6">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex min-w-0 items-start gap-3">
@@ -754,6 +767,16 @@ export default function InvoiceBuilder() {
           </div>
         )}
 
+        {isVoided && existingInvoice && (
+          <div className="mb-5 flex items-start gap-2 rounded-2xl bg-slate-100 px-4 py-3 text-sm font-medium text-slate-600 shadow-clay-inset">
+            <Ban className="mt-0.5 h-4 w-4 shrink-0" />
+            This invoice was voided
+            {existingInvoice.voidedAt
+              ? ` on ${new Date(existingInvoice.voidedAt).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })}`
+              : ""}
+            . It stays in your records but can no longer be edited or paid.
+          </div>
+        )}
         {isPaidInvoiceLocked && (
           <div className="mb-5 flex items-start gap-2 rounded-2xl bg-emerald-50 px-4 py-3 shadow-clay-chip text-sm font-medium text-emerald-700">
             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
@@ -868,6 +891,7 @@ export default function InvoiceBuilder() {
                   <option value="DRAFT">Draft</option>
                   <option value="PENDING">Pending</option>
                   <option value="PAID">Paid</option>
+                  {status === "VOID" && <option value="VOID">Void</option>}
                 </select>
                 <Button
                   variant="secondary"
@@ -1369,7 +1393,19 @@ export default function InvoiceBuilder() {
         )}
 
         <div className="sticky bottom-3 z-20 flex flex-col-reverse gap-3 rounded-2xl bg-white/95 p-3 shadow-clay-card-lg backdrop-blur sm:flex-row sm:justify-end">
-          {!isPaidInvoiceLocked && (
+          {(canDeleteDraft || canVoid) && (
+            <Button
+              variant="ghost"
+              type="button"
+              className="text-rose-600 hover:bg-rose-50 hover:text-rose-700 sm:mr-auto"
+              onClick={() => setConfirmAction(canDeleteDraft ? "delete" : "void")}
+              disabled={saving}
+            >
+              {canDeleteDraft ? <Trash2 className="h-4 w-4" /> : <Ban className="h-4 w-4" />}
+              {canDeleteDraft ? "Delete draft" : "Void invoice"}
+            </Button>
+          )}
+          {!isLocked && (
             <Button variant="secondary" type="button" onClick={() => void handleSave()} disabled={saving}>
               <Save className="h-4 w-4" />
               {saving ? "Saving…" : "Save"}
@@ -1388,7 +1424,7 @@ export default function InvoiceBuilder() {
               </Button>
               <div
                 className={`transition-all duration-300 ease-out ${
-                  shareReady ? "pointer-events-none max-w-0 overflow-hidden opacity-0" : "max-w-[320px] opacity-100"
+                  shareReady || isVoided ? "pointer-events-none max-w-0 overflow-hidden opacity-0" : "max-w-[320px] opacity-100"
                 }`}
               >
                 <Button
@@ -1504,6 +1540,44 @@ export default function InvoiceBuilder() {
           setClientDraft(null);
         }}
         onSave={handleClientSave}
+      />
+      <ConfirmDialog
+        open={confirmAction !== null}
+        title={confirmAction === "delete" ? "Delete this draft?" : "Void this invoice?"}
+        message={
+          confirmAction === "delete" ? (
+            <>
+              <strong>{existingInvoice?.number}</strong> will be removed permanently. Its number will not be
+              reused, so the sequence will skip it.
+            </>
+          ) : (
+            <>
+              <strong>{existingInvoice?.number}</strong> will be marked as void and can no longer be edited or
+              paid. It stays in your records, and anyone with its link will see that it was cancelled. This
+              cannot be undone.
+            </>
+          )
+        }
+        confirmLabel={confirmAction === "delete" ? "Delete draft" : "Void invoice"}
+        confirmVariant="danger"
+        onConfirm={() => {
+          const action = confirmAction;
+          setConfirmAction(null);
+          if (!existingInvoice || !action) return;
+          const target = existingInvoice;
+          void (async () => {
+            if (action === "delete") {
+              if (await deleteInvoice(target.id)) {
+                showToast(`${target.number} deleted`);
+                navigate("/invoices");
+              }
+            } else if (await voidInvoice(target.id)) {
+              setStatus("VOID");
+              showToast(`${target.number} voided`);
+            }
+          })();
+        }}
+        onCancel={() => setConfirmAction(null)}
       />
       <ConfirmDialog
         open={paidConfirmOpen}

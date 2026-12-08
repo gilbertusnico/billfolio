@@ -7,6 +7,7 @@ const STYLES: Record<string, string> = {
   DRAFT: "bg-slate-100 text-slate-600",
   FAILED: "bg-rose-100 text-rose-700",
   PAYMENT_REPORTED: "bg-violet-100 text-violet-700",
+  VOID: "bg-slate-200 text-slate-500 line-through decoration-slate-400",
 };
 
 export default function StatusBadge({ status }: { status: string }) {
